@@ -1,0 +1,25 @@
+Encerrando a dúvida
+
+O ?. leva a dúvida adiante, e o ?: acaba com ela. À direita vai o que usar
+quando não há nada, e o resultado já não pode ser null.
+
+    val digitado: String? = null
+    val idioma = digitado ?: "pt"
+    idioma.length   // 2
+
+À direita também pode vir um return ou um throw, para desistir ali mesmo:
+
+    fun dobrar(texto: String?): Int {
+        val certo = texto ?: return -1
+        return certo.length * 2
+    }
+
+    dobrar("abc")   // 6
+    dobrar(null)    // -1
+
+O apelido dele é operador Elvis: vire a cabeça e veja o topete.
+
+Onde se erra: esperar que ele cubra também o texto vazio. Vazio não é null:
+
+    "" ?: "reserva"                    // ""
+    "".ifEmpty { "reserva" }           // "reserva"

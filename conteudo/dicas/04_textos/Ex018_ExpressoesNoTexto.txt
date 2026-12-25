@@ -1,0 +1,5 @@
+O * 2 saiu escrito em vez de ser calculado.
+~
+Coloque a conta inteira entre ${ e }
+~
+Assim: ${n * 2}

@@ -1,0 +1,3 @@
+Um símbolo antes do ponto resolve.
+~
+A linha certa é: return texto?.length

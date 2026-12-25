@@ -1,0 +1,5 @@
+A função aceita um número só, mas a main passa três, e depois nenhum.
+~
+Falta uma palavra antes de numeros.
+~
+Assim: vararg numeros: Int

@@ -1,0 +1,5 @@
+São duas palavras: uma antes de fun e outra antes de T.
+~
+A primeira é inline, e a segunda, reified.
+~
+Assim: inline fun <reified T> primeiro(itens: List<Any>): T? {

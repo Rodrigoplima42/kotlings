@@ -1,0 +1,5 @@
+A função plus já existe, mas ainda não pode ser usada como sinal.
+~
+Falta uma palavra antes de fun.
+~
+Assim: operator fun plus(outro: Vetor)

@@ -1,0 +1,5 @@
+O parâmetro acao precisa ser do tipo de uma função.
+~
+A lambda da main não recebe nada e não devolve nada.
+~
+Assim: acao: () -> Unit

@@ -1,0 +1,5 @@
+O conserto é na classe mãe, e não na filha.
+~
+Falta uma palavra antes de class Animal.
+~
+A linha certa é: open class Animal(val nome: String)

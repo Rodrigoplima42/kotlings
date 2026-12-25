@@ -1,0 +1,28 @@
+O que você ganha de graça
+
+Muitas classes só carregam dados. Para elas, a palavra data escreve sozinha
+o que em Java ocuparia uma tela: equals, hashCode, toString, copy e a
+divisão em partes.
+
+    data class Musica(val nome: String, val segundos: Int)
+
+    val a = Musica("Asa Branca", 180)
+    a   // Musica(nome=Asa Branca, segundos=180)
+    a == Musica("Asa Branca", 180)   // true
+
+O hashCode é o que faz a classe funcionar como chave de mapa e dentro de
+conjuntos:
+
+    setOf(a, Musica("Asa Branca", 180)).size   // 1
+
+Só conta o que está no construtor. Uma propriedade declarada no corpo fica
+de fora da comparação e do texto:
+
+    data class Item(val id: Int) { var nota = "" }
+
+    val x = Item(1)
+    x.nota = "novo"
+    x == Item(1)   // true
+
+Onde se erra: usar data em classes com comportamento próprio, em que dois
+objetos de mesmo conteúdo não são a mesma coisa, como duas contas de banco.

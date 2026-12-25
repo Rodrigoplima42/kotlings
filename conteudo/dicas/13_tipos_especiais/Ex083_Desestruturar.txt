@@ -1,0 +1,5 @@
+Os nomes estão certos, mas receberam o valor um do outro.
+~
+Siga a ordem da classe Pessoa.
+~
+A linha certa é: val (nome, idade) = Pessoa("Ana", 30)

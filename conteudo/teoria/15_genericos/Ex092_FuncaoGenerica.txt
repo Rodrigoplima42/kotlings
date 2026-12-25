@@ -1,0 +1,26 @@
+Prometer pouco, exigir o necessário
+
+Sem genéricos, uma função para qualquer tipo receberia e devolveria Any, e
+quem chama teria de converter o resultado. Com T, o tipo que entra é o que
+sai.
+
+    fun <T> ultimoOu(itens: List<T>, reserva: T): T =
+        if (itens.isEmpty()) reserva else itens.last()
+
+    ultimoOu(listOf("a", "b"), "z").length   // 1
+    ultimoOu(listOf(), 7) + 1                // 8
+
+Como T pode ser qualquer coisa, dentro da função só se pode fazer o que todo
+valor permite. Uma exigência depois do nome abre mais possibilidades, e em
+troca a função recusa quem não a cumpre:
+
+    fun <T : CharSequence> maisCurto(a: T, b: T) =
+        if (a.length <= b.length) a else b
+
+    maisCurto("lua", "marte")   // "lua"
+    maisCurto(1, 2)             // não compila
+
+As classes também podem ser genéricas, como List<T> e Map<K, V>.
+
+Onde se erra: esquecer que T sozinho aceita também null. Para proibir, exija
+Any: <T : Any>.

@@ -1,0 +1,5 @@
+O tipo String promete que sempre há um texto.
+~
+Compare com o exemplo do enunciado.
+~
+Assim: var apelido: String? = null

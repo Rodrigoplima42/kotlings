@@ -1,0 +1,5 @@
+Quadrado prometeu ser uma Forma, mas não diz como calcular a área.
+~
+Abra chaves na classe Quadrado e escreva a função area() com override.
+~
+A linha de dentro é: override fun area() = lado * lado

@@ -1,0 +1,28 @@
+Capturar só o que se sabe tratar
+
+Quando uma exceção é lançada, o programa sai na hora do ponto em que está e
+procura um catch que a aceite, primeiro ali, depois em quem chamou, e assim
+por diante. Se não achar, cai.
+
+    fun dividir(a: Int, b: Int): String = try {
+        "deu ${a / b}"
+    } catch (e: ArithmeticException) {
+        "não deu: ${e.message}"
+    } finally {
+        println("fim")
+    }
+
+    dividir(8, 2)   // "deu 4"
+    dividir(8, 0)   // "não deu: / by zero"
+
+O finally roda sempre, com ou sem erro. Ele não muda o valor do try.
+
+Pode haver vários catch, e vale o primeiro que servir. Por isso os tipos
+mais específicos vêm antes.
+
+Ao contrário de Java, o Kotlin nunca obriga você a capturar nada. Fica por
+sua conta saber o que pode falhar.
+
+Onde se erra: capturar Exception para não cair nunca. Junto com o erro
+esperado, você esconde os que não esperava. E, se já existe uma versão
+OrNull, ela é mais simples do que um try.

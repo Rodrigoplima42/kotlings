@@ -1,0 +1,24 @@
+O tipo diz o que dá para fazer
+
+O tipo de um valor define o que ele aceita. Números se multiplicam, textos
+têm letras. É por conhecer os tipos que o Kotlin acusa um engano antes de o
+programa rodar.
+
+    7 + 1       // 8
+    "7" + "1"   // "71"
+    "sol" * 2   // não compila
+
+Os mais comuns:
+
+- Int e Long, para inteiros;
+- Double, para números com vírgula;
+- Boolean, que é true ou false;
+- Char, para um caractere;
+- String, para textos.
+
+Todos começam com letra maiúscula. Java tem também tipos primitivos, como
+int. Em Kotlin, essa diferença não aparece: o compilador escolhe sozinho a
+forma mais rápida.
+
+Onde se erra: ler um número digitado por alguém e fazer contas com ele. O
+que vem de fora é texto, até você converter.

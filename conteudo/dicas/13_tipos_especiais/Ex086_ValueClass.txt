@@ -1,0 +1,5 @@
+O painel só aceita metros, e a altura está em pés. O Kotlin percebeu a mistura.
+~
+A classe Pes tem uma função que faz a conversão.
+~
+Assim: painel(altura.emMetros())

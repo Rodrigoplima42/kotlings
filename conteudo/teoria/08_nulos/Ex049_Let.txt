@@ -1,0 +1,24 @@
+Um bloco só para quando há valor
+
+Sozinho, o let apenas entrega um valor a um bloco e devolve o que o bloco
+der. Com ?. na frente, ele vira um se houver:
+
+    val email: String? = "lia@exemplo.com"
+    email?.let { it.substringBefore("@") }   // "lia"
+
+    val nenhum: String? = null
+    nenhum?.let { it.substringBefore("@") }   // null
+
+É a escolha certa quando o valor não é o dono da função que você quer
+chamar, e sim um dos parâmetros:
+
+    fun area(lado: Int) = lado * lado
+
+    val lado: Int? = 6
+    lado?.let { area(it) }   // 36
+
+O it pode ganhar um nome melhor: lado?.let { l -> area(l) }
+
+Onde se erra: esquecer o ponto de interrogação. Com um ponto simples, o
+bloco roda sempre, e it pode ser null. E, se o bloco for grande, um if comum
+costuma ser mais claro.

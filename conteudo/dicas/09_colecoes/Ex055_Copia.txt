@@ -1,0 +1,5 @@
+O 4 foi parar também na lista original.
+~
+Na criação de copia, falta mesmo copiar.
+~
+A linha certa é: val copia = original.toMutableList()

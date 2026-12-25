@@ -1,0 +1,27 @@
+Valor ou ordem
+
+Em Kotlin, muita coisa que em outras linguagens só dá ordens também tem um
+valor. Com o if, isso evita criar uma var vazia e preenchê-la depois.
+
+    val horas = 14
+    val turno = if (horas < 12) "manhã" else "tarde"
+    turno   // "tarde"
+
+Se cada lado for um bloco, o valor é o da última linha dele:
+
+    val taxa = if (horas < 18) {
+        val base = 10
+        base * 2
+    } else {
+        50
+    }
+    taxa   // 20
+
+Usado como ordem, sem ninguém pegar o valor, o else continua opcional.
+
+Vários if em sequência ficam difíceis de ler. Quando há mais de dois
+caminhos, o when costuma ser melhor.
+
+Onde se erra: dar tipos diferentes aos lados, como um número e um texto. O
+Kotlin aceita, mas o resultado é um tipo genérico, com que pouco se pode
+fazer.

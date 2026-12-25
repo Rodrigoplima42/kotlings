@@ -1,0 +1,24 @@
+Uma letra não é um texto curto
+
+Um Char é um caractere, e uma String é uma sequência deles. Para o Kotlin,
+são tipos diferentes, mesmo quando a String tem uma letra só:
+
+    'a' == "a"   // não compila
+
+De uma String, você tira um Char. E um Char vira String com toString():
+
+    "gato"[0]        // 'g'
+    'g'.toString()   // "g"
+
+Por baixo, cada caractere tem um número, e por isso dá para andar no
+alfabeto:
+
+    'a'.code         // 97
+    'a' + 1          // 'b'
+    'c' in 'a'..'f'  // true
+    '7'.isDigit()    // true
+
+Onde se erra: querer o número de um dígito e usar code. '7'.code é 55, o
+código do caractere. O certo é digitToInt():
+
+    '7'.digitToInt()   // 7

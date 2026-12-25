@@ -1,0 +1,25 @@
+Pedir antes, buscar depois
+
+É como pedir dois pratos no balcão. Você faz os dois pedidos, recebe duas
+senhas e só então espera. O async é o pedido, a senha é um Deferred, e o
+await retira o prato.
+
+    suspend fun buscar(n: Int): Int {
+        delay(50)
+        return n * n
+    }
+
+    val senhas = (1..4).map { async { buscar(it) } }
+    senhas.awaitAll()   // [1, 4, 9, 16]
+
+As quatro esperas de 50 milissegundos acontecem juntas, e o total fica perto
+de 50, e não de 200.
+
+A diferença para o launch é o resultado. O launch é para algo que só precisa
+ser feito, e o async, para algo que devolve um valor.
+
+Se uma das buscas falhar, as irmãs são canceladas, e a exceção chega até
+você. Nenhuma fica esquecida rodando.
+
+Onde se erra: chamar await logo depois de cada async. Assim, você faz um
+pedido, espera, e só depois faz o outro. O tempo volta a ser a soma.

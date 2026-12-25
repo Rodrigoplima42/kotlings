@@ -1,0 +1,26 @@
+Uma lista disfarçada
+
+Você já usou uma função com vararg: listOf. É por isso que ela aceita um
+item, dez ou nenhum. Dentro da função, o parâmetro se comporta como uma
+coleção.
+
+    fun maisLongo(vararg nomes: String): String {
+        var melhor = ""
+        for (nome in nomes) if (nome.length > melhor.length) melhor = nome
+        return melhor
+    }
+
+    maisLongo("Eva", "Mariana", "Ivo")   // "Mariana"
+    maisLongo()                          // ""
+
+Se os valores já estão em um array, é preciso espalhá-los, com um asterisco
+antes:
+
+    val equipe = arrayOf("Lia", "Otávio")
+    maisLongo(*equipe)    // "Otávio"
+    maisLongo(equipe)     // não compila
+
+Uma função só pode ter um vararg.
+
+Onde se erra: usar vararg quando os valores já vêm sempre em uma lista.
+Nesse caso, receba a lista.

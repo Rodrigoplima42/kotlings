@@ -1,0 +1,5 @@
+A main chama gritar() em um texto.
+~
+Diga de que tipo a função é uma extensão, antes do nome dela.
+~
+Assim: fun String.gritar() = uppercase() + "!"

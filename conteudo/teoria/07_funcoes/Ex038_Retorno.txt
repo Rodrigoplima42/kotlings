@@ -1,0 +1,28 @@
+Entrada e saída
+
+Uma função pode mostrar algo na tela ou devolver um valor, e são coisas bem
+diferentes. O que é mostrado se perde na tela. O que é devolvido pode ser
+guardado, somado, comparado.
+
+    fun imposto(preco: Int): Int {
+        return preco / 10
+    }
+
+    imposto(200) + 5   // 25
+
+O return também encerra a função na hora. Isso serve para tratar logo os
+casos simples:
+
+    fun sinal(n: Int): String {
+        if (n < 0) return "negativo"
+        if (n == 0) return "zero"
+        return "positivo"
+    }
+
+    sinal(-8)   // "negativo"
+
+Uma função sem tipo de retorno devolve Unit, que quer dizer nada de
+interessante. É o papel que em Java é do void.
+
+Onde se erra: ter um caminho sem return. Se a função promete um valor, todos
+os caminhos precisam entregá-lo.

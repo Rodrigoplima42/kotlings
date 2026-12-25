@@ -1,0 +1,5 @@
+Compare os dois parâmetros: falta algo no primeiro.
+~
+Que tipo de valor a main passa para nome?
+~
+Assim: nome: String

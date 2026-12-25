@@ -1,0 +1,25 @@
+Incluir ou não o último
+
+Há duas perguntas parecidas: contar de 1 a 5, com o 5, ou percorrer 5
+posições, de 0 a 4. Para a primeira, use dois pontos. Para a segunda, ..<
+
+    (1..5).toList()    // [1, 2, 3, 4, 5]
+    (0..<5).toList()   // [0, 1, 2, 3, 4]
+
+Em código mais antigo, você verá until no lugar de ..< e o efeito é o mesmo.
+
+Se o texto ou a lista estiver vazio, a faixa também fica vazia, e o laço não
+roda:
+
+    (0..<0).toList()   // []
+
+Melhor ainda é deixar a conta com o Kotlin. Todo texto e toda lista têm
+indices, que já é a faixa certa:
+
+    "lua".indices   // 0..2
+
+E, se você só quer as letras, nem precisa das posições: for (letra in
+"lua").
+
+Onde se erra: usar .. com o tamanho. É um erro tão comum que tem nome, o
+erro por um.

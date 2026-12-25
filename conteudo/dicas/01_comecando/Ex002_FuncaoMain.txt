@@ -1,0 +1,5 @@
+Falta uma palavra antes de main.
+~
+É a abreviação de function, com três letras.
+~
+A linha certa é: fun main() {

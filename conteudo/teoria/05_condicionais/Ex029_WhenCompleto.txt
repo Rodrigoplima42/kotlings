@@ -1,0 +1,29 @@
+Cobrir todos os casos
+
+Se o when precisa dar um valor, não pode haver um caso sem resposta. O
+Kotlin chama isso de ser exaustivo. Para números e textos, que têm valores
+demais, só o else garante.
+
+Quando os valores possíveis são poucos e conhecidos, dá para listar todos:
+
+    val ligado = true
+    val texto = when (ligado) {
+        true -> "aceso"
+        false -> "apagado"
+    }
+    texto   // "aceso"
+
+Aqui o else não faz falta, porque um Boolean não tem um terceiro valor. Mais
+adiante, você verá isso com os seus próprios tipos.
+
+O else também pode terminar em uma exceção, para valores que nunca deveriam
+aparecer:
+
+    val nota = 'z'
+    when (nota) {
+        'a' -> 10
+        else -> error("nota estranha: $nota")
+    }   // IllegalStateException
+
+Onde se erra: usar um else genérico que esconde um engano. Um valor
+inesperado passa como se fosse normal.

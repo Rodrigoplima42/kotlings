@@ -1,0 +1,5 @@
+Só o nome, sem parênteses, não basta para falar da função.
+~
+Faltam dois sinais antes de ehPar.
+~
+Assim: numeros.filter(::ehPar)

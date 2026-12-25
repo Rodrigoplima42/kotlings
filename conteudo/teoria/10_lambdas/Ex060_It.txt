@@ -1,0 +1,21 @@
+Quando o it ajuda e quando atrapalha
+
+Em uma lambda curta, inventar um nome para o parâmetro é só mais uma palavra
+para ler. As duas formas fazem o mesmo:
+
+    listOf(1, 2, 3).filter { n -> n > 1 }   // [2, 3]
+    listOf(1, 2, 3).filter { it > 1 }       // [2, 3]
+
+O it só existe quando há exatamente um parâmetro. Com dois, os nomes são
+obrigatórios. Se um deles não interessa, um traço embaixo ocupa o lugar:
+
+    listOf("a", "b").mapIndexed { i, _ -> i }   // [0, 1]
+
+Em lambdas dentro de lambdas, cada uma tem o seu it, e fica difícil saber de
+quem se está falando. Ali, dê nomes:
+
+    listOf(1, 2).map { a -> listOf(5, 6).map { b -> a * b } }
+    // [[5, 6], [10, 12]]
+
+Onde se erra: dar um nome com a seta e, por hábito, continuar usando it. Com
+o nome escrito, o it deixa de existir.

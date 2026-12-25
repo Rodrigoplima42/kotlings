@@ -1,0 +1,25 @@
+Por que contar do zero
+
+A posição diz quantas letras existem antes daquela. Antes da primeira não há
+nenhuma, e por isso ela é a 0. A consequência é que a última é sempre o
+tamanho menos 1.
+
+    val rio = "Tietê"
+    rio.length      // 5
+    rio.lastIndex   // 4
+    rio[1]          // 'i'
+    rio[5]          // StringIndexOutOfBoundsException
+
+O Kotlin tem atalhos que evitam a conta, e uma versão que não cai:
+
+    rio.first()         // 'T'
+    rio.getOrNull(50)   // null
+
+Para um pedaço, há o substring. Ele inclui o começo e deixa o fim de fora:
+
+    rio.substring(0, 3)   // "Tie"
+    rio.take(2)           // "Ti"
+    rio.drop(2)           // "etê"
+
+Onde se erra: pedir a primeira letra de um texto vazio. Não há nenhuma, e o
+programa cai. Se isso pode acontecer, use firstOrNull().

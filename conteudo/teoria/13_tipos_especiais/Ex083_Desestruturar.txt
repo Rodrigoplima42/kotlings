@@ -1,0 +1,28 @@
+A ordem manda, o nome não
+
+Por trás dos parênteses, o Kotlin chama component1, component2 e assim por
+diante, na ordem do construtor. Os nomes que você escolhe são só apelidos.
+
+    data class Cor(val r: Int, val g: Int, val b: Int)
+
+    val (vermelho, _, azul) = Cor(10, 20, 30)
+    vermelho   // 10
+    azul       // 30
+
+O traço embaixo pula uma parte que não interessa. As do fim podem ser
+simplesmente deixadas de fora.
+
+Pares, listas e itens de mapas também sabem se dividir. É muito usado em
+laços e lambdas:
+
+    val (a, b) = "chave=valor".split("=")
+    b   // "valor"
+
+    mapOf("x" to 1).map { (nome, n) -> "$nome$n" }   // [x1]
+
+Com uma lista, o tamanho só é conferido quando o programa roda:
+
+    val (p, q) = listOf(1)   // IndexOutOfBoundsException
+
+Onde se erra: mudar a ordem das propriedades na classe. Se os tipos forem
+iguais, tudo compila, e os valores trocam de lugar.

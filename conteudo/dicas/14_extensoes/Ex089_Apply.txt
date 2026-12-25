@@ -1,0 +1,5 @@
+A variável janela não está guardando uma janela.
+~
+O bloco está certo. O que precisa mudar é a função que o recebe.
+~
+Troque run por apply.

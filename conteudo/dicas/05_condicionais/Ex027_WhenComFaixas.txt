@@ -1,0 +1,5 @@
+Do jeito que está, o when pergunta se 15 é igual à faixa inteira.
+~
+Falta uma palavra de duas letras antes de cada faixa.
+~
+Assim: in 0..11 -> "criança"

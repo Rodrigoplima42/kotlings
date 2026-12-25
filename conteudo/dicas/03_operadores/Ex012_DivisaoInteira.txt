@@ -1,0 +1,5 @@
+15 dividido por 2 deu 7, e não 7.5.
+~
+Transforme um dos números em Double.
+~
+Troque o 2 por 2.0

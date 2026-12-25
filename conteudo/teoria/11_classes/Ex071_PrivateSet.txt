@@ -1,0 +1,27 @@
+Uma porta só para sair
+
+Se qualquer parte do programa pode mudar uma propriedade, um valor errado
+pode ter vindo de qualquer lugar. Se só a classe pode, há um lugar só para
+procurar.
+
+    class Placar {
+        var gols = 0
+            private set
+
+        fun marcar() { gols++ }
+    }
+
+    val jogo = Placar()
+    jogo.marcar()
+    jogo.gols        // 1
+    jogo.gols = 10   // não compila
+
+Em Kotlin, tudo é público, a não ser que você diga outra coisa. O private
+pode vir antes de propriedades, funções e classes inteiras. Uma função
+private solta só é vista no próprio arquivo.
+
+Com listas, há um costume parecido: guardar uma mutável em uma propriedade
+private e oferecer uma função que devolve só uma cópia, com toList().
+
+Onde se erra: marcar tudo como private e depois abrir uma função para mudar
+cada coisa. O ganho some.

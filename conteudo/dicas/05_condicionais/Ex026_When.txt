@@ -1,0 +1,5 @@
+O || só funciona entre valores de verdadeiro ou falso, e não entre números.
+~
+Releia o enunciado: o que separa vários valores no mesmo caso?
+~
+A linha certa começa com: 1, 7 ->

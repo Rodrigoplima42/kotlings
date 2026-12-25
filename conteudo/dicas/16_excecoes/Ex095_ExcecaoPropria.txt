@@ -1,0 +1,5 @@
+SaldoInsuficiente é uma classe comum: ainda não é uma exceção.
+~
+Estenda Exception, com dois-pontos, e entregue a mensagem a ela.
+~
+Acrescente no fim da linha da classe: : Exception(mensagem)

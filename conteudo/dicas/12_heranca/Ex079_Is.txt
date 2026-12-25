@@ -1,0 +1,5 @@
+42 não pode ser convertido para String à força.
+~
+Pergunte antes, com um if e a palavra is.
+~
+A função cabe em uma linha: return if (x is String) x.length else 0

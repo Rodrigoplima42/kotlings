@@ -1,0 +1,25 @@
+O texto que nunca muda
+
+Uma String, depois de criada, é para sempre igual. Isso parece uma
+limitação, mas dá segurança: você pode entregar um texto a qualquer função
+sabendo que ela não vai estragá-lo.
+
+    val original = "  bom dia  "
+    val limpo = original.trim()
+    limpo      // "bom dia"
+    original   // "  bom dia  "
+
+Como cada função devolve um texto, as chamadas podem ser encadeadas:
+
+    "a-b-c".replace("-", "").uppercase()   // "ABC"
+
+Até o + cria um texto novo, sem mexer nos antigos. Para juntar milhares de
+pedaços, isso é lento, e existe o buildString:
+
+    val pontos = buildString {
+        for (i in 1..5) append(i)
+    }
+    pontos   // "12345"
+
+Onde se erra: chamar replace() e continuar usando a variável antiga. O
+Kotlin não reclama, e a troca parece não ter funcionado.

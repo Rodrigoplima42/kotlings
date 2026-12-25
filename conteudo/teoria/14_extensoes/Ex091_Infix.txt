@@ -1,0 +1,25 @@
+Funções que se leem como frases
+
+Com infix, a chamada perde os sinais e fica parecida com uma frase. É puro
+estilo: as duas formas fazem o mesmo.
+
+    infix fun String.cabeEm(limite: Int) = length <= limite
+
+    "casa" cabeEm 5     // true
+    "casa".cabeEm(3)    // false
+
+O to dos mapas não é uma palavra da linguagem, e sim uma função infix que
+cria um Pair:
+
+    "PE" to 9    // (PE, 9)
+
+Para usar infix, a função precisa ser de uma classe ou uma extensão, e ter
+exatamente um parâmetro, sem valor padrão.
+
+Ela é feita depois das contas e antes das comparações:
+
+    1 to 2 + 3          // (1, 5)
+    (1..3 step 2).sum() // 4
+
+Onde se erra: usar em tudo. Ela funciona bem quando a função liga dois
+valores de igual para igual e o nome soa natural no meio deles.

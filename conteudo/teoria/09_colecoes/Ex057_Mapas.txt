@@ -1,0 +1,30 @@
+A chave que pode não existir
+
+O mapa é a escolha quando você procura por um nome, e não por uma posição:
+um telefone por pessoa, uma contagem por palavra. Cada chave aparece uma vez
+só.
+
+    val capitais = mapOf("PE" to "Recife", "CE" to "Fortaleza")
+    capitais["CE"]    // "Fortaleza"
+    capitais["XX"]    // null
+    "PE" in capitais  // true
+
+Como a busca pode não achar nada, o resultado aceita null, e o Kotlin obriga
+você a pensar nesse caso. Se a falta for um erro, o getValue derruba o
+programa:
+
+    capitais.getValue("XX")   // NoSuchElementException
+
+Para mudar, use mutableMapOf. Uma contagem fica assim:
+
+    val vezes = mutableMapOf<Char, Int>()
+    for (letra in "arara") vezes[letra] = (vezes[letra] ?: 0) + 1
+    vezes   // {a=3, r=2}
+
+E, para percorrer, cada volta traz a chave e o valor:
+
+    for ((uf, cidade) in capitais) println("$uf: $cidade")
+    // PE: Recife
+    // CE: Fortaleza
+
+Onde se erra: repetir uma chave. O valor novo apaga o antigo.

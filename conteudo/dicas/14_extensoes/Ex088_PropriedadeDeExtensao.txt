@@ -1,0 +1,5 @@
+O sinal de = sozinho tenta guardar um valor, e não há onde.
+~
+Você já viu isso em uma classe: a conta feita a cada leitura.
+~
+A segunda linha fica assim: get() = count { it in "aeiou" }

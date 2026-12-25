@@ -1,0 +1,5 @@
+O catch está esperando outro tipo de exceção.
+~
+O nome da exceção que escapou está na primeira linha da mensagem de queda.
+~
+O tipo certo é NumberFormatException.

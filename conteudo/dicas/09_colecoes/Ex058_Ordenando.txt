@@ -1,0 +1,5 @@
+A lista saiu em ordem alfabética.
+~
+Use sortedBy e diga que o que importa é o length de cada nome.
+~
+Assim: nomes.sortedBy { it.length }

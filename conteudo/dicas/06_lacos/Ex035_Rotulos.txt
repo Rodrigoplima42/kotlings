@@ -1,0 +1,5 @@
+Depois de achar 6 x 7, o laço de fora continuou e achou outro par.
+~
+Dê um nome ao for de fora, como busca@, logo antes da palavra for.
+~
+E troque o break por break@busca

@@ -1,0 +1,23 @@
+Descoberto uma vez, para sempre
+
+O Kotlin olha para a direita do sinal de igual e deduz o tipo. O resultado é
+o mesmo de ter escrito o tipo à mão. E, uma vez decidido, ele não muda:
+
+    var total = 10
+    total = 25        // 25
+    total = "vinte"   // não compila
+
+Então não é o mesmo que uma variável de JavaScript ou de Python, em que cabe
+qualquer coisa.
+
+Quando escrever o tipo? Quando ele não está claro para quem lê, quando você
+quer um tipo diferente do que seria deduzido, ou quando o valor só vem
+depois:
+
+    val meta: Long = 5
+    val apelido: String
+
+O 5 sozinho seria um Int. Com o tipo escrito, ele nasce Long.
+
+Onde se erra: começar uma var com null ou com uma lista vazia sem dizer o
+tipo. Não há de onde o Kotlin tirar o que vai entrar ali.

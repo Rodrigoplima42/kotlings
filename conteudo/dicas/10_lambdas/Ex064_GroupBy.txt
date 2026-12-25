@@ -1,0 +1,5 @@
+Banana e ameixa ficaram juntas porque terminam com a mesma letra.
+~
+O bloco precisa devolver a primeira letra da fruta.
+~
+Assim: frutas.groupBy { it.first() }

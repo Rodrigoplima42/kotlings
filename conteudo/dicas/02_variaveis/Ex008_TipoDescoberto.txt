@@ -1,0 +1,5 @@
+Compare a declaração de linguagem com a de ano.
+~
+Junte as duas linhas em uma.
+~
+Também daria para escrever o tipo: val linguagem: String

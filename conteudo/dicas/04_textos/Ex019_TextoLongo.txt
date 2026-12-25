@@ -1,0 +1,5 @@
+Veja o que foi obtido: o texto começa com uma quebra de linha e muitos espaços.
+~
+O trimIndent() é chamado logo depois das três aspas do fim.
+~
+A última linha do texto fica assim: """.trimIndent()

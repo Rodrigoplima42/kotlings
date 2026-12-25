@@ -1,0 +1,3 @@
+Os dois textos têm as mesmas letras, mas são dois objetos.
+~
+Use dois sinais de igual, e não três.

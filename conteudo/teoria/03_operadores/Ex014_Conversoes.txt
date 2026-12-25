@@ -1,0 +1,25 @@
+O que se perde na conversão
+
+Subir de Int para Long nunca perde nada. Descer pode perder:
+
+    2.99.toInt()                // 2
+    3_000_000_000.toInt()       // -1294967296
+    1_000_000_007.toDouble()    // 1.000000007E9
+
+De Double para Int, a parte depois da vírgula some. De Long para Int, se não
+couber, sobra um número sem sentido, e ninguém avisa.
+
+Para arredondar, há funções próprias, em kotlin.math:
+
+    import kotlin.math.roundToInt
+
+    2.99.roundToInt()   // 3
+    2.49.roundToInt()   // 2
+
+Com textos, a ida é fácil e a volta pode falhar:
+
+    250.toString()   // "250"
+    "250".toInt()    // 250
+    "2,5".toInt()    // NumberFormatException
+
+Onde se erra: usar toInt() para arredondar um preço. Ele sempre corta.

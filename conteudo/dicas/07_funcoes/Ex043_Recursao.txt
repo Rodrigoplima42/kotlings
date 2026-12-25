@@ -1,0 +1,5 @@
+Depois do 1, a função continua: 0, -1, -2...
+~
+Antes do return que já existe, trate o caso em que não é preciso continuar.
+~
+Acrescente: if (n <= 1) return 1

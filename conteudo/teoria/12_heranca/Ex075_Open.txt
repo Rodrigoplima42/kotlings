@@ -1,0 +1,27 @@
+Fechada por padrão
+
+Estender uma classe que não foi pensada para isso costuma dar problema: uma
+mudança na mãe quebra as filhas. Por isso o Kotlin inverteu a regra de Java,
+e só aceita quando o autor permite.
+
+    open class Veiculo(val rodas: Int) {
+        fun descrever() = "$rodas rodas"
+    }
+
+    class Moto : Veiculo(2)
+
+    Moto().descrever()   // "2 rodas"
+    Moto() is Veiculo    // true
+
+Os dois-pontos querem dizer: é um. Uma moto é um veículo, e pode ir para
+onde se espera um. Os parênteses chamam o construtor da mãe, que precisa
+rodar antes.
+
+Toda classe sem mãe declarada descende de Any. É de lá que vêm toString e
+equals.
+
+Uma classe só pode ter uma mãe.
+
+Onde se erra: herdar só para aproveitar código. Se a frase com é um soa
+estranha, como em um carro é um motor, guarde o outro objeto em uma
+propriedade.

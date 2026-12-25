@@ -1,0 +1,5 @@
+O uppercase() fez o trabalho dele, mas o resultado não foi para lugar nenhum.
+~
+Guarde o resultado de volta em nome.
+~
+A linha certa é: nome = nome.uppercase()

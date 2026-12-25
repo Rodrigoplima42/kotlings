@@ -1,0 +1,3 @@
+O laço acabou no 3, mas ele deveria só ser pulado.
+~
+Troque o primeiro break por continue.

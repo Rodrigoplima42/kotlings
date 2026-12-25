@@ -1,0 +1,20 @@
+Por que preferir val
+
+Quando um nome é val, quem lê sabe que ele vale a mesma coisa até o fim. Com
+var, é preciso procurar pelo código inteiro quem pode ter mudado o valor.
+Por isso o costume é começar com val e só trocar para var se for preciso.
+
+    var saldo = 100
+    saldo = saldo - 30   // 70
+    saldo -= 20          // 50
+
+Os sinais += -= *= /= juntam a conta e a atribuição. Também há ++ e --, que
+somam e tiram 1.
+
+Na mudança, não se repete o var. Repetir seria criar outro com o mesmo nome:
+
+    var nivel = 1
+    var nivel = 2   // não compila
+
+Onde se erra: achar que val congela tudo. O nome não pode passar a apontar
+para outra coisa, mas uma lista guardada em uma val ainda pode ganhar itens.

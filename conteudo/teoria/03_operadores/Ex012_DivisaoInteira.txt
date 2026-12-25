@@ -1,0 +1,23 @@
+Dois tipos de divisão
+
+O sinal / faz duas coisas diferentes, conforme os tipos. Entre inteiros, dá
+quantas vezes um cabe no outro. Se houver um Double, dá o resultado com
+vírgula.
+
+    17 / 5              // 3
+    17 / 5.0            // 3.4
+    17.toDouble() / 5   // 3.4
+
+O corte joga a parte de depois da vírgula fora, sem arredondar: 19 / 10 é 1.
+
+    19 / 10   // 1
+    -7 / 2    // -3
+
+Dividir por zero também muda. Entre inteiros, derruba o programa. Entre
+decimais, dá infinito:
+
+    5 / 0     // ArithmeticException
+    5.0 / 0   // Infinity
+
+Onde se erra: converter tarde demais. Em (17 / 5).toDouble(), a conta já foi
+feita entre inteiros, e o resultado é 3.0.

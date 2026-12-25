@@ -1,0 +1,25 @@
+Percorrer, em vez de contar
+
+O for de Kotlin não fala de contador, de limite nem de incremento. Ele diz:
+para cada item daqui, faça isto. Some a chance de errar o começo ou o fim.
+
+    for (cor in listOf("azul", "verde")) {
+        println(cor)
+    }
+    // azul
+    // verde
+
+O nome antes do in é criado pelo próprio for, e não leva val nem var. Ele
+recebe um valor novo a cada volta, só existe dentro do laço e não pode ser
+mudado ali:
+
+    for (n in 1..3) { n = 10 }   // não compila
+
+Para só repetir algo, sem precisar do número, há o repeat:
+
+    repeat(2) { println("eco") }
+    // eco
+    // eco
+
+Onde se erra: tentar mudar o tamanho dos passos mexendo na variável do laço.
+Quem decide os passos é a faixa, com step.

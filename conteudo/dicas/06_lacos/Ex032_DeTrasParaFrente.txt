@@ -1,0 +1,5 @@
+Só apareceu o fim: o laço não deu nenhuma volta.
+~
+Troque os dois pontos por uma palavra que desce.
+~
+Assim: 10 downTo 0 step 5

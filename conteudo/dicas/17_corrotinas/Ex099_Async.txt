@@ -1,0 +1,5 @@
+pao e leite ainda não são números: são promessas de números.
+~
+Espere cada uma com await().
+~
+A linha certa é: val total = pao.await() + leite.await()

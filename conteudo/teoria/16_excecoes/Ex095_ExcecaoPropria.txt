@@ -1,0 +1,30 @@
+Um erro com nome próprio
+
+Uma exceção com nome próprio permite que quem chama trate aquele problema, e
+só ele. Ela também pode carregar dados.
+
+    class SemVaga(val espera: Int) : Exception("volte em $espera min")
+
+    fun estacionar(livres: Int): String {
+        if (livres == 0) throw SemVaga(15)
+        return "entre"
+    }
+
+    try {
+        estacionar(0)
+    } catch (e: SemVaga) {
+        println("${e.message}, ou ${e.espera * 60} segundos")
+    }
+    // volte em 15 min, ou 900 segundos
+
+O throw também é uma expressão, do tipo Nothing, que quer dizer: daqui não
+se volta. Por isso ele cabe à direita do ?: e em um lado de um if.
+
+    val nome: String? = null
+    nome ?: throw SemVaga(1)   // SemVaga
+
+Para os casos comuns, não crie nada: require e check já lançam as exceções
+certas.
+
+Onde se erra: usar exceções para o que é esperado. Se não achar é uma
+resposta normal, devolva null.

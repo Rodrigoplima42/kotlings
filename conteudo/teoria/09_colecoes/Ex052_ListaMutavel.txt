@@ -1,0 +1,25 @@
+Uma lista que não se mexe
+
+Quando uma função recebe uma List, você sabe que ela não vai acrescentar nem
+tirar nada. Se ela pede uma MutableList, é um aviso: talvez a sua lista
+volte diferente.
+
+    val fila = mutableListOf("Ana", "Davi")
+    fila.add("Rui")
+    fila.removeAt(0)
+    fila[0] = "Eva"
+    fila   // [Eva, Rui]
+
+Muitas vezes, nem é preciso mudar. O + cria uma lista nova, com um item a
+mais:
+
+    val base = listOf(1, 2)
+    val maior = base + 3
+    maior   // [1, 2, 3]
+    base    // [1, 2]
+
+O costume é o mesmo de val e var: comece com a que não muda, e só troque se
+precisar.
+
+Onde se erra: confundir as duas coisas. Uma val com uma mutableListOf não
+pode receber outra lista, mas a lista que está nela pode mudar à vontade.

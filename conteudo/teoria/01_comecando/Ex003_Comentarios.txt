@@ -1,0 +1,24 @@
+Para quem lê, e não para a máquina
+
+O compilador ignora os comentários. Eles servem para explicar a quem vai ler
+o código, inclusive você daqui a seis meses.
+
+    // Uma linha só.
+    val juros = 0.02   // 0.02
+
+    /* Várias linhas:
+       tudo isto é ignorado. */
+
+Em Java e em C, o primeiro */ encerra o comentário, mesmo que haja outro /*
+dentro. Em Kotlin, eles são contados, como os parênteses. Isso ajuda a
+desligar um trecho de código que já tem comentários:
+
+    /* desligado por enquanto
+       /* soma os juros */
+       total = total * 2
+    */
+
+Um bom comentário diz o porquê. O que o código faz, o próprio código já diz.
+
+Onde se erra: abrir com /* e esquecer de fechar. O erro aparece no fim do
+arquivo, longe do lugar do engano.

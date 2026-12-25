@@ -1,0 +1,26 @@
+O que quer dizer ser igual
+
+Duas notas de dez reais valem o mesmo, mas não são a mesma nota. O ==
+pergunta pelo valor, e o === pergunta se é a mesma nota.
+
+    val a = listOf(1, 2)
+    val b = listOf(1, 2)
+    val c = a
+    a == b    // true
+    a === b   // false
+    a === c   // true
+
+Quem vem de Java precisa trocar o costume: lá, == entre textos faz o que o
+=== faz aqui.
+
+O == também não se assusta com null, e simplesmente responde:
+
+    val resposta: String? = null
+    resposta == "sim"   // false
+
+Para ignorar maiúsculas e minúsculas, há uma opção em equals:
+
+    "SIM".equals("sim", ignoreCase = true)   // true
+
+Onde se erra: o === às vezes acerta por sorte, porque textos escritos direto
+no código costumam ser o mesmo objeto. Ele falha quando o texto vem de fora.

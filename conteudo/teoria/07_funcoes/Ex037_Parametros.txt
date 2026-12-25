@@ -1,0 +1,24 @@
+O contrato da função
+
+Os parâmetros são a entrada da função. O tipo é obrigatório porque a função
+é compilada sozinha: ao ler o corpo dela, o Kotlin precisa saber o que pode
+fazer com cada um, sem olhar quem chama.
+
+    fun repetido(texto: String, vezes: Int) {
+        println(texto.repeat(vezes))
+    }
+
+    repetido("la", 3)   // lalala
+    repetido(3, "la")   // não compila
+
+A ordem conta: o primeiro valor vai para o primeiro parâmetro.
+
+Um parâmetro é como uma val. Dentro da função, não dá para trocar o valor
+dele. Se precisar, crie outra variável:
+
+    fun descer(n: Int) {
+        n = n - 1   // não compila
+    }
+
+Onde se erra: esperar que a função mude a variável de quem chamou. Ela
+recebe o valor, e não a variável.

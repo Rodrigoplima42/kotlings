@@ -1,0 +1,5 @@
+O livro recebe o título e as páginas, mas não guarda nenhum dos dois.
+~
+Falta a mesma palavra antes de cada parâmetro.
+~
+Assim: class Livro(val titulo: String, val paginas: Int)

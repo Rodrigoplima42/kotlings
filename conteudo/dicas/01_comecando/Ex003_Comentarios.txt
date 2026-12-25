@@ -1,0 +1,5 @@
+Conte quantos /* abrem e quantos */ fecham.
+~
+O primeiro comentário nunca termina, e leva junto a chave do fim.
+~
+Feche o primeiro na mesma linha, com */

@@ -1,0 +1,26 @@
+Uma bola de neve
+
+O fold carrega um valor pela lista inteira. A cada item, ele chama o bloco
+com o que já tem e com o item da vez, e o resultado segue adiante.
+
+    listOf("a", "b", "c").fold("") { texto, x -> x + texto }   // "cba"
+
+Passo a passo: "" vira "a", depois "ba", depois "cba".
+
+O valor inicial também é a resposta para uma lista vazia. Por isso ele
+costuma ser neutro para a conta: 0 na soma, "" em um texto.
+
+O reduce é parecido, mas começa com o primeiro item. Sem itens, não tem por
+onde começar:
+
+    listOf(4, 9, 2).reduce { a, b -> if (a > b) a else b }   // 9
+    listOf<Int>().reduce { a, b -> a + b }
+    // UnsupportedOperationException
+
+Para os casos comuns, há funções prontas, mais claras: sum, sumOf, max,
+joinToString.
+
+    listOf("um", "dois").sumOf { it.length }   // 6
+
+Onde se erra: trocar os dois parâmetros. O primeiro é o acumulado, e o
+segundo, o item.

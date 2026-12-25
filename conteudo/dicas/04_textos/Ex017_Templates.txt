@@ -1,0 +1,3 @@
+O programa escreveu a palavra nome, e não o que está guardado nela.
+~
+Coloque um $ colado antes de nome.

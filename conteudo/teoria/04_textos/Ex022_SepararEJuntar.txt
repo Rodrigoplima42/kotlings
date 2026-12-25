@@ -1,0 +1,22 @@
+Ida e volta entre texto e lista
+
+Muito do que um programa lê vem em linhas com um separador: planilhas,
+listas, configurações. O split abre a linha, e o joinToString monta outra.
+
+    val datas = "25/12/2026".split("/")
+    datas      // [25, 12, 2026]
+    datas[2]   // "2026"
+
+Os pedaços continuam sendo textos. Para fazer contas, converta cada um.
+
+Dois separadores seguidos dão um pedaço vazio entre eles:
+
+    "a,,b".split(",").size   // 3
+
+O joinToString aceita também um começo e um fim:
+
+    listOf(1, 2, 3).joinToString(", ", "{", "}")   // "{1, 2, 3}"
+    listOf(1, 2, 3).joinToString()                 // "1, 2, 3"
+
+Onde se erra: os espaços. Em "a, b".split(","), o segundo pedaço é " b", com
+um espaço na frente. Separe por ", " ou use trim() em cada um.

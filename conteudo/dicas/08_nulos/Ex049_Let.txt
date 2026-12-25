@@ -1,0 +1,5 @@
+Siga o exemplo do enunciado, com preco no lugar de idade.
+~
+Dentro das chaves, o preço se chama it. Depois delas, vem o ?: com a outra resposta.
+~
+A linha certa é: return preco?.let { "R$ $it" } ?: "sem preço"

@@ -1,0 +1,25 @@
+Qualquer coisa entre chaves
+
+Entre ${ e } cabe qualquer expressão: uma conta, uma chamada, até um if. O
+Kotlin calcula e põe o resultado no texto.
+
+    val nome = "Rita"
+    val idade = 17
+    "${nome.length} letras"                         // "4 letras"
+    "Em 3 anos: ${idade + 3}"                       // "Em 3 anos: 20"
+    "${if (idade >= 18) "adulta" else "menor"}"     // "menor"
+
+As aspas de dentro das chaves não atrapalham as de fora.
+
+As chaves também servem para separar o nome do que vem grudado nele:
+
+    val tamanho = 40
+    "${tamanho}cm"   // "40cm"
+
+Onde se erra: esquecer as chaves ao usar uma propriedade. Sem elas, só o
+nome é trocado, e o resto fica como texto:
+
+    "$nome.length"   // "Rita.length"
+
+Se a expressão ficar comprida, guarde-a antes em uma val. A frase fica mais
+fácil de ler.

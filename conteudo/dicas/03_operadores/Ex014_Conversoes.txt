@@ -1,0 +1,5 @@
+A última linha do programa mostra como uma conversão é escrita.
+~
+Falta converter pessoas para Long.
+~
+A linha certa é: val total: Long = pessoas.toLong()

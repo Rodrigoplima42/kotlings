@@ -1,0 +1,20 @@
+O cifrão que busca o valor
+
+Colar textos com + funciona, mas cansa: é preciso fechar e abrir aspas a
+cada valor. Com o $, você escreve a frase inteira e marca os lugares:
+
+    val cidade = "Olinda"
+    val graus = 31
+    cidade + ": " + graus + " graus"   // "Olinda: 31 graus"
+    "$cidade: $graus graus"            // "Olinda: 31 graus"
+
+Qualquer valor serve. O que não é texto vira texto, como faria o toString().
+
+Um $ que não vem colado a um nome é só um cifrão. Se vier, e você quiser o
+cifrão mesmo, ponha uma barra antes:
+
+    "R$ 10"      // "R$ 10"
+    "\$cidade"   // "$cidade"
+
+Onde se erra: emendar uma palavra depois do nome. Em "$grausC", o Kotlin
+procura algo chamado grausC. A saída é o assunto do próximo exercício.

@@ -1,0 +1,5 @@
+Carro não diz como ligar. Quem sabe fazer isso é o motor que ele recebeu.
+~
+Use by, como no exemplo do enunciado, com o nome do parâmetro.
+~
+A linha certa é: class Carro(motor: Motor) : Motor by motor {

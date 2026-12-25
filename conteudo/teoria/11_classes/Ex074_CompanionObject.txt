@@ -1,0 +1,30 @@
+O que é de todos
+
+Algumas coisas não fazem sentido em um objeto só: uma constante, um contador
+geral, uma função que cria objetos. Em Java, elas seriam static. Em Kotlin,
+moram no companion object.
+
+    class Pedido private constructor(val numero: Int) {
+        companion object {
+            private var ultimo = 0
+            fun novo() = Pedido(++ultimo)
+        }
+    }
+
+    Pedido.novo().numero   // 1
+    Pedido.novo().numero   // 2
+
+Com o construtor private, a única forma de criar um pedido é pela função,
+que garante a numeração.
+
+Se você só precisa de um objeto no programa inteiro, há o object, uma classe
+e o seu único objeto de uma vez:
+
+    object Relogio {
+        fun horas() = "sempre cedo"
+    }
+
+    Relogio.horas()   // "sempre cedo"
+
+Onde se erra: pôr no companion object funções que não têm a ver com a
+classe. Elas podem ficar soltas no arquivo.

@@ -1,0 +1,5 @@
+Do jeito que está, só funcionaria assim: 2.elevado(10)
+~
+Falta uma palavra antes de fun.
+~
+Assim: infix fun Int.elevado(expoente: Int): Int {

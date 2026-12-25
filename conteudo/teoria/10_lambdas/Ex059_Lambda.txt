@@ -1,0 +1,26 @@
+Código que se guarda
+
+Um número pode ser guardado em uma variável, e uma função também. A lambda é
+o jeito de escrever essa função ali mesmo, sem nome.
+
+    val cumprimentar = { nome: String -> "Oi, $nome" }
+    cumprimentar("Lu")   // "Oi, Lu"
+
+Sem os parênteses, você fala da função. Com eles, você a chama.
+
+O tipo de uma função mostra o que entra e o que sai. Se ele estiver escrito
+na variável, não precisa ser repetido dentro das chaves:
+
+    val metade: (Int) -> Int = { x -> x / 2 }
+    metade(10)   // 5
+
+Não se escreve return. O valor da lambda é o da última linha:
+
+    val total = { a: Int, b: Int ->
+        val soma = a + b
+        soma * 10
+    }
+    total(1, 2)   // 30
+
+Onde se erra: esquecer a seta. Sem ela, o Kotlin lê tudo como o corpo da
+função.

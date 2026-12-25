@@ -1,0 +1,5 @@
+O tipo de retorno já aceita null. Falta uma função que devolva null.
+~
+Acrescente OrNull ao nome da função que está lá.
+~
+A linha certa é: return texto.toIntOrNull()

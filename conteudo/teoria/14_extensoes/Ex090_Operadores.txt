@@ -1,0 +1,28 @@
+Cada sinal tem um nome
+
+Os sinais são funções disfarçadas. O Kotlin troca a + b por a.plus(b), e o
+mesmo acontece com os outros:
+
+- - * / % são minus, times, div e rem;
+- a[i] é get, e a[i] = x é set;
+- x in a é contains;
+- a < b usa compareTo;
+- a == b usa equals.
+
+    data class Tempo(val min: Int) {
+        operator fun times(n: Int) = Tempo(min * n)
+        operator fun compareTo(outro: Tempo) = min - outro.min
+        operator fun contains(m: Int) = m in 0..min
+    }
+
+    Tempo(20) * 3          // Tempo(min=60)
+    Tempo(20) < Tempo(5)   // false
+    15 in Tempo(20)        // true
+
+Os dois lados podem ser de tipos diferentes, mas a ordem conta: 3 *
+Tempo(20) precisaria de uma função em Int.
+
+Não dá para inventar sinais novos nem mudar qual é feito primeiro.
+
+Onde se erra: dar a um sinal um sentido que ninguém espera. Se for preciso
+explicar o que + faz ali, uma função com nome é melhor.

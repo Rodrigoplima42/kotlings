@@ -1,0 +1,26 @@
+Garantia de limpeza
+
+Um arquivo aberto ocupa um recurso do sistema, e deixá-lo aberto pode fazer
+o programa falhar mais tarde, longe do culpado. O use fecha mesmo que o
+bloco lance uma exceção ou saia com return.
+
+    class Porta(val nome: String) : AutoCloseable {
+        override fun close() { println("fecha $nome") }
+    }
+
+    Porta("frente").use { println("passa pela ${it.nome}") }
+    // passa pela frente
+    // fecha frente
+
+Por dentro, ele é um try com finally. E devolve o resultado do bloco, então
+dá para ler e fechar na mesma linha:
+
+    Porta("fundos").use { it.nome.length }   // 6
+
+Serve para tudo o que tem close(): arquivos, conexões, leitores.
+
+Com arquivos pequenos, nem é preciso: File("notas.txt").readText() abre, lê
+e fecha sozinho.
+
+Onde se erra: guardar o objeto e usá-lo depois do bloco. Ele já está
+fechado.

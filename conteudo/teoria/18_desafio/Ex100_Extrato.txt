@@ -1,0 +1,28 @@
+Juntando as peças
+
+O desafio usa um desenho que aparece em muitos programas: ler dados de fora,
+transformá-los em tipos seus e só então fazer as contas.
+
+A leitura é a fronteira. É ali que se desconfia de tudo, com split,
+toIntOrNull e null para o que não presta. O mapNotNull chama a função para
+cada linha e joga fora os null:
+
+    fun nota(texto: String): Int? {
+        val n = texto.toIntOrNull() ?: return null
+        return if (n in 0..10) n else null
+    }
+
+    listOf("4", "x", "70", "10").mapNotNull { nota(it) }   // [4, 10]
+
+Passada a fronteira, todo valor já é válido, e o resto do código fica
+simples.
+
+Os tipos sealed dizem quais são as possibilidades, e o when cobra uma
+resposta para cada uma. Se um dia existir uma transferência, o compilador
+mostra o que falta mudar.
+
+Vá em partes. Escreva a primeira função, salve e veja até onde o programa
+chega. Se travar em uma, mostre valores na tela com println e apague depois.
+
+Quando terminar, compare com a solução. A sua pode ser diferente e tão boa
+quanto. O que vale é você conseguir explicar cada linha dela.

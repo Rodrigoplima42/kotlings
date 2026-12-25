@@ -1,0 +1,21 @@
+Chamadas que se explicam
+
+Compare as duas chamadas, que fazem o mesmo:
+
+    fun foto(l: Int, a: Int, cor: Boolean = true, zoom: Int = 1) =
+        "$l x $a, cor=$cor, zoom=$zoom"
+
+    foto(80, 24, true, 3)          // "80 x 24, cor=true, zoom=3"
+    foto(l = 80, a = 24, zoom = 3) // "80 x 24, cor=true, zoom=3"
+
+Na segunda, ninguém precisa abrir a função para entender o que é o 3. E cor
+ficou com o valor padrão, mesmo estando no meio.
+
+Dá para misturar: os primeiros pela posição, os outros pelo nome.
+
+Os nomes valem ouro quando há vários valores do mesmo tipo seguidos. Trocar
+dois números de lugar compila sem nenhum aviso, e o engano só aparece no
+resultado.
+
+Onde se erra: mudar o nome de um parâmetro achando que é um detalhe interno.
+Quem chama usando o nome deixa de compilar.

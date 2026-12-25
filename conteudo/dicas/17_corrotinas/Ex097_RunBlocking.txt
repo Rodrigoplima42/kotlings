@@ -1,0 +1,5 @@
+A main ainda é uma função comum, que não sabe pausar.
+~
+Siga o exemplo do enunciado. Só a primeira linha da main muda.
+~
+A linha certa é: fun main() = runBlocking {

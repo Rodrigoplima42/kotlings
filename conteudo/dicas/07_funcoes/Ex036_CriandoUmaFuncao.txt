@@ -1,0 +1,5 @@
+Use a main como modelo: fun, o nome, parênteses e chaves.
+~
+O nome precisa ser saudar, e dentro vai um println.
+~
+Fica assim, em três linhas: fun saudar() {   println("Oi!")   }

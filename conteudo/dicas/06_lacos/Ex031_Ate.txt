@@ -1,0 +1,5 @@
+O programa mostrou as três letras e caiu ao procurar uma quarta.
+~
+Troque a faixa por uma que não inclua o fim.
+~
+Assim: 0..<palavra.length

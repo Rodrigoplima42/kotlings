@@ -1,0 +1,26 @@
+O tipo da lista inclui o dos itens
+
+Uma lista de textos e uma lista de números são tipos diferentes:
+List<String> e List<Int>. Assim, ao tirar um item, o Kotlin já sabe o que
+ele é.
+
+    val notas = listOf(7, 9, 10)
+    notas.size       // 3
+    notas.first()    // 7
+    notas.max()      // 10
+    9 in notas       // true
+
+Sem você dizer nada, o tipo é descoberto pelos itens. Se forem de tipos
+variados, ele procura um que sirva para todos, e pode acabar em Any, com que
+quase nada se pode fazer:
+
+    val mistura: List<Any> = listOf(1, "dois")
+    mistura[0] + 1   // não compila
+
+Uma posição que não existe derruba o programa. O getOrNull devolve null:
+
+    notas[3]             // ArrayIndexOutOfBoundsException
+    notas.getOrNull(3)   // null
+
+Onde se erra: criar uma lista vazia sem o tipo. Em listOf() não há itens
+para olhar, e é preciso escrever listOf<Int>().

@@ -1,0 +1,5 @@
+Escreva um bloco init { } dentro da classe.
+~
+Dentro dele, exija que anos seja maior ou igual a zero.
+~
+A linha de dentro é: require(anos >= 0)

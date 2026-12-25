@@ -1,0 +1,25 @@
+Um contador que dá a volta
+
+Um Int ocupa 32 bits, e com eles só dá para escrever uns 4 bilhões de
+números, metade deles negativos. Somar 1 ao maior é como passar do último
+número de um hodômetro: ele volta ao começo, que é o menor negativo.
+
+    Int.MAX_VALUE       // 2147483647
+    Int.MAX_VALUE + 1   // -2147483648
+
+O Long tem 64 bits, e passa de 9 quintilhões:
+
+    Long.MAX_VALUE      // 9223372036854775807
+
+O tipo que conta é o dos números da conta, e não o de onde o resultado será
+guardado. Por isso converter no fim não adianta:
+
+    (60_000 * 60_000).toLong()   // -694967296
+    60_000 * 60_000L             // 3600000000
+
+Se um estouro não pode passar em branco, Math.addExact e Math.multiplyExact
+lançam uma exceção quando ele acontece:
+
+    Math.multiplyExact(60_000, 60_000)   // ArithmeticException
+
+Onde se erra: contas com milissegundos. Um mês deles já não cabe em um Int.

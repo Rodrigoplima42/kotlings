@@ -1,0 +1,5 @@
+A conta foi feita entre dois Int, e o resultado não coube.
+~
+Se um dos lados for Long, a conta toda é feita em Long.
+~
+Troque 30 por 30L

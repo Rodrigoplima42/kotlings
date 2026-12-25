@@ -1,0 +1,28 @@
+Uma parte pronta, outra por fazer
+
+Uma classe abstrata serve quando há algo em comum entre as filhas e algo que
+só cada uma sabe. O comum fica escrito, e o resto vira uma obrigação.
+
+    abstract class Relatorio {
+        abstract fun corpo(): String
+        fun completo() = "== ${corpo()} =="
+    }
+
+    class Vendas : Relatorio() {
+        override fun corpo() = "10 vendas"
+    }
+
+    Vendas().completo()   // "== 10 vendas =="
+    Relatorio()           // não compila
+
+A função completo usa corpo sem saber qual será. Quando roda, ela já está em
+um objeto de verdade, que tem a sua.
+
+Uma filha que não cumpra a obrigação só compila se também for abstrata,
+passando a tarefa adiante.
+
+O when não é boa opção aqui: a cada forma nova, seria preciso achar e mudar
+todos eles. Com funções abstratas, basta escrever a classe nova.
+
+Onde se erra: usar uma classe abstrata em que tudo é abstrato. Para isso,
+uma interface é mais leve.

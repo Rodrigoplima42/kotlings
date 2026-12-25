@@ -1,0 +1,27 @@
+Quando não se sabe quantas vezes
+
+Use for quando já existe algo a percorrer. Use while quando o fim depende do
+que acontece no caminho.
+
+    var valor = 100
+    var anos = 0
+    while (valor < 200) {
+        valor += valor / 4
+        anos++
+    }
+    anos    // 4
+    valor   // 243
+
+A condição é olhada antes de cada volta. Se já começa falsa, o bloco não
+roda nem uma vez. O do while olha depois, então roda pelo menos uma:
+
+    do {
+        val sorteio = 6
+        println("saiu $sorteio")
+    } while (sorteio != 6)
+    // saiu 6
+
+Repare que a condição pode usar o que foi criado dentro do bloco.
+
+Onde se erra: esquecer de mudar aquilo de que a condição depende. O programa
+não cai nem dá erro. Ele só não termina.

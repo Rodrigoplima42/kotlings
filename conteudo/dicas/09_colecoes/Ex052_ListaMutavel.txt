@@ -1,0 +1,3 @@
+A lista não tem a função add. O problema está em como ela foi criada.
+~
+Troque listOf por mutableListOf na criação de compras.

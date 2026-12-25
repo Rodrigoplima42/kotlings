@@ -1,0 +1,24 @@
+Do mais específico ao mais geral
+
+Sem um valor entre parênteses, o when vira uma sequência de perguntas. É a
+forma mais legível de escrever vários if e else if.
+
+    val graus = 31
+    val roupa = when {
+        graus > 30 -> "regata"
+        graus > 20 -> "camiseta"
+        else -> "casaco"
+    }
+    roupa   // "regata"
+
+Com 31, as duas primeiras condições são verdadeiras, mas só a primeira
+conta. Por isso os casos mais específicos ficam em cima.
+
+E isso simplifica as condições. Na segunda linha não é preciso escrever que
+graus é no máximo 30: se fosse mais, o when já teria parado.
+
+As perguntas podem ser sobre coisas diferentes, o que não dá para fazer com
+um valor entre parênteses.
+
+Onde se erra: pôr a condição mais larga primeiro. As de baixo nunca são
+alcançadas, e o Kotlin não avisa.

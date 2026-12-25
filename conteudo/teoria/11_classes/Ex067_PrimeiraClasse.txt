@@ -1,0 +1,28 @@
+A forma e o bolo
+
+A classe descreve, e os objetos existem. Da mesma forma saem quantos bolos
+você quiser, e cada um é um bolo.
+
+    class Lampada {
+        var acesa = false
+    }
+
+    val sala = Lampada()
+    val quarto = Lampada()
+    sala.acesa = true
+    sala.acesa     // true
+    quarto.acesa   // false
+
+Cada objeto tem as suas próprias propriedades. Acender a da sala não muda a
+do quarto.
+
+Também por isso, dois objetos nunca são iguais só por terem o mesmo
+conteúdo:
+
+    Lampada() == Lampada()   // false
+
+O nome das classes começa com letra maiúscula, e é assim que se reconhece,
+na leitura, que aquela chamada cria um objeto.
+
+Onde se erra: escrever new, por costume de outras linguagens. Em Kotlin,
+essa palavra não existe.

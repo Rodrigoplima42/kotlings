@@ -1,0 +1,27 @@
+Só verdadeiro ou falso
+
+A condição de um if precisa ser um Boolean. Em outras linguagens, 0 e o
+texto vazio valem como falso. Em Kotlin, é preciso dizer o que você quer
+saber:
+
+    val itens = 3
+    if (itens) println("há itens")       // não compila
+    if (itens > 0) println("há itens")
+    // há itens
+
+As comparações são == != < > <= e >=, e todas devolvem um Boolean, que
+também pode ser guardado:
+
+    val cheio = itens >= 10
+    cheio   // false
+
+Quando o bloco tem uma linha só, as chaves podem sair. Mas só a primeira
+linha pertence ao if, por mais que o recuo diga outra coisa:
+
+    if (cheio)
+        println("cheio")
+        println("pare")
+    // pare
+
+Onde se erra: justamente aí. Por segurança, muita gente usa chaves sempre
+que o bloco vai para outra linha.

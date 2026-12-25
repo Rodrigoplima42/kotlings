@@ -1,0 +1,5 @@
+Deu uma lista com um item só, porque o separador não foi encontrado.
+~
+Olhe bem o que há entre pão e leite.
+~
+O separador certo é ";"

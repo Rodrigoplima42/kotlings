@@ -1,0 +1,22 @@
+O nada tem tipo
+
+Em Java, qualquer objeto pode ser null, e nada avisa. O resultado é a
+exceção mais famosa que existe, a NullPointerException. O Kotlin pôs essa
+informação no tipo: String é um texto, e String? é um texto ou nada.
+
+    var cupom: String? = "NATAL"
+    cupom = null   // null
+
+    val nome: String = null   // não compila
+
+Um valor comum pode ir para onde se aceita null. O contrário, não:
+
+    val certo = "abc"
+    val talvez: String? = certo
+    val denovo: String = talvez   // não compila
+
+null não é o mesmo que vazio. Um texto vazio existe e tem zero letras. Um
+null não tem letras para contar.
+
+Onde se erra: pôr ? em tudo para o compilador parar de reclamar. Cada ? é
+uma dúvida que alguém vai precisar tratar depois.

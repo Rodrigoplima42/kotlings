@@ -1,0 +1,3 @@
+Quantos caracteres cabem entre aspas simples?
+~
+Troque as aspas simples de Kotlin por aspas duplas.

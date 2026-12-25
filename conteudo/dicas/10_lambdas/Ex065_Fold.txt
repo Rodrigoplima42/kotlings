@@ -1,0 +1,5 @@
+Faça a conta à mão: quanto é 0 * 2? E depois?
+~
+O valor inicial precisa ser um que não estrague a multiplicação.
+~
+Comece com 1: numeros.fold(1)

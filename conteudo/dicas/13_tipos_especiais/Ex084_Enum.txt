@@ -1,0 +1,5 @@
+O sinal tem três valores. Quantos o when conhece?
+~
+Falta um caso, escrito como os outros dois.
+~
+Acrescente: Sinal.AMARELO -> "atenção"

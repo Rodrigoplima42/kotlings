@@ -1,0 +1,26 @@
+Escrever uma vez, usar muitas
+
+Uma função dá nome a um trecho de código. Quem lê a chamada entende o que
+acontece sem ver os detalhes, e um conserto feito nela vale para todos os
+lugares que a usam.
+
+    fun linha() {
+        println("-----")
+    }
+
+    linha()
+    println("total")
+    linha()
+    // -----
+    // total
+    // -----
+
+A ordem no arquivo não importa: a main pode chamar uma função que só aparece
+depois. Aliás, é comum deixar a main em cima, como um resumo.
+
+Em Java, toda função precisa morar em uma classe. Em Kotlin, ela pode ficar
+solta no arquivo.
+
+O nome costuma ser um verbo, com letra minúscula: calcular, enviarAviso.
+
+Onde se erra: escrever a função e nunca chamá-la. Declarar não executa nada.

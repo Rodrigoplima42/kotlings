@@ -1,0 +1,26 @@
+O tipo que some
+
+Para rodar com código antigo, a JVM apaga o que está entre < >. Durante a
+execução, uma List<Int> é só uma List. Por isso certas perguntas não podem
+ser feitas:
+
+    val lista: Any = listOf(1, 2)
+    lista is List<*>       // true
+    lista is List<String>  // não compila
+
+Uma função inline não é chamada de verdade: o compilador copia o corpo dela
+para cada lugar em que é usada. Ali, o tipo é conhecido, e com reified a
+cópia já sai com ele escrito.
+
+    inline fun <reified T> nomeDoTipo() = T::class.simpleName
+
+    nomeDoTipo<String>()   // "String"
+
+O Kotlin traz várias funções assim. Uma delas fica só com os itens de um
+tipo:
+
+    listOf(1, "a", 2.5, "b").filterIsInstance<String>()   // [a, b]
+
+Onde se erra: marcar funções grandes com inline. O corpo é copiado em cada
+chamada, e o programa cresce. Use quando houver reified, ou em funções
+curtas que recebem lambdas.

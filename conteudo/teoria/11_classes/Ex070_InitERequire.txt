@@ -1,0 +1,28 @@
+Barrar na porta
+
+Se um objeto inválido consegue existir, toda função que o usa precisa
+desconfiar dele. Conferir uma vez, na criação, resolve para sempre.
+
+    class Senha(val texto: String) {
+        init {
+            require(texto.length >= 4) { "curta demais: $texto" }
+        }
+    }
+
+    Senha("abcd").texto   // "abcd"
+    Senha("abc")          // IllegalArgumentException
+
+O texto entre chaves vira a mensagem da exceção, e só é montado se for
+preciso.
+
+O require fala do que foi recebido. Para reclamar do estado do objeto, há o
+check, que lança uma IllegalStateException:
+
+    val aberto = false
+    check(aberto) { "abra antes de usar" }   // IllegalStateException
+
+As propriedades e os blocos init rodam de cima para baixo, na ordem em que
+aparecem.
+
+Onde se erra: usar no init uma propriedade declarada mais abaixo. Ela ainda
+não tem valor.

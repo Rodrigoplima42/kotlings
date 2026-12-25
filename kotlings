@@ -1,0 +1,36 @@
+#!/bin/sh
+raiz=$(cd "$(dirname "$0")" && pwd) || exit 1
+
+if ! command -v java >/dev/null 2>&1; then
+    echo "Não encontrei o comando 'java'. Instale o JDK 25 ou mais novo." >&2
+    exit 1
+fi
+versao=$(java -version 2>&1 | sed -n 's/.*version "\([0-9]*\).*/\1/p' | head -n 1)
+if [ "${versao:-0}" -lt 25 ]; then
+    echo "O kotlings precisa do JDK 25 ou mais novo (o seu é o ${versao:-desconhecido})." >&2
+    exit 1
+fi
+
+if ! command -v kotlinc >/dev/null 2>&1; then
+    echo "Não encontrei o comando 'kotlinc'. Instale o Kotlin 2.4 ou mais novo." >&2
+    exit 1
+fi
+# O kotlinc é um script que chama o java. Com o echo no lugar do java, ele mostra onde está o
+# compilador, seja qual for o jeito como foi instalado.
+compilador=$(JAVACMD=echo kotlinc 2>/dev/null | sed -n 's|.*Preloader -cp \(.*/lib/kotlin-compiler\.jar\) .*|\1|p')
+if [ ! -f "$compilador" ]; then
+    echo "Encontrei o comando 'kotlinc', mas não o compilador que ele usa. Reinstale o Kotlin." >&2
+    exit 1
+fi
+kotlin=${compilador%/lib/kotlin-compiler.jar}
+versao=$(sed 's/-.*//; q' "$kotlin/build.txt" 2>/dev/null)
+if [ "$(printf '2.4\n%s\n' "$versao" | sort -V | head -n 1)" != 2.4 ]; then
+    echo "O kotlings precisa do Kotlin 2.4 ou mais novo (o seu é o ${versao:-desconhecido})." >&2
+    exit 1
+fi
+
+# As duas últimas opções calam avisos do Java sobre o que o compilador do Kotlin usa por dentro.
+exec java -XX:TieredStopAtLevel=1 -Xmx1g \
+    --sun-misc-unsafe-memory-access=allow --enable-native-access=ALL-UNNAMED \
+    -Dkotlings.raiz="$raiz" -Dkotlings.kotlin="$kotlin" \
+    -cp "$compilador" "$raiz/src/kotlings/Main.java" "$@"

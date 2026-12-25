@@ -1,0 +1,5 @@
+A função espera primeiro as pessoas, e depois as noites.
+~
+Trocar a ordem resolve, mas os nomes deixam claro o que é cada número.
+~
+Assim: reservar(pessoas = 2, noites = 5)

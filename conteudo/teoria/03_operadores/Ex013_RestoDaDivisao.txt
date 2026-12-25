@@ -1,0 +1,24 @@
+Para que serve o resto
+
+O resto parece pouco útil, mas resolve muitos problemas pequenos. Ele diz se
+um número é par, faz contagens darem a volta e separa um valor em partes.
+
+    14 % 2 == 0   // true
+    1234 % 10     // 4
+
+    val segundos = 200
+    segundos / 60   // 3
+    segundos % 60   // 20
+
+Para dar a volta, pense em um relógio: 5 horas depois das 22 são 3 horas.
+
+    (22 + 5) % 24   // 3
+
+Com números negativos, o resto fica com o sinal do primeiro. Se você quer
+sempre um valor positivo, use a função mod:
+
+    -1 % 7       // -1
+    (-1).mod(7)  // 6
+
+Onde se erra: testar se um número é ímpar com n % 2 == 1. Para os negativos,
+o resto é -1, e a resposta sai errada. Prefira n % 2 != 0.

@@ -1,0 +1,5 @@
+O toList() tenta juntar todos os itens de algo que não acaba.
+~
+Corte a sequência antes do toList().
+~
+Acrescente, entre as duas linhas: .takeWhile { it < 100 }

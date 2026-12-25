@@ -1,0 +1,5 @@
+O buscarClima usa delay, mas não diz que pode pausar.
+~
+Falta uma palavra antes de fun.
+~
+Assim: suspend fun buscarClima(cidade: String): String {

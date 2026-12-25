@@ -1,0 +1,28 @@
+Opções com dados diferentes
+
+Em um enum, todos os valores têm a mesma forma. Mas um pagamento em dinheiro
+tem um troco, e um no cartão tem parcelas. Com sealed, cada opção é uma
+classe, com os seus próprios dados.
+
+    sealed interface Pagamento
+    data class Dinheiro(val troco: Int) : Pagamento
+    data class Cartao(val parcelas: Int) : Pagamento
+    data object Pix : Pagamento
+
+    fun recibo(p: Pagamento) = when (p) {
+        is Dinheiro -> "troco de ${p.troco}"
+        is Cartao -> "em ${p.parcelas} vezes"
+        Pix -> "na hora"
+    }
+
+    recibo(Cartao(3))   // "em 3 vezes"
+    recibo(Pix)         // "na hora"
+
+Depois do is, o Kotlin já sabe o tipo, e p.parcelas funciona direto.
+
+O Pix não tem dados, então um objeto só basta. E, como ele é um valor, e não
+um tipo com vários objetos, a comparação dispensa o is.
+
+Onde se erra: usar uma classe só com várias propriedades que podem ser null.
+Nada impede um pagamento com troco e parcelas ao mesmo tempo. Aqui, isso não
+existe.

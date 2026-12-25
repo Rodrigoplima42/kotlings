@@ -1,0 +1,3 @@
+Os parênteses chamam um construtor, e interfaces não têm um.
+~
+A linha certa é: class Pato : Nadador, Voador {

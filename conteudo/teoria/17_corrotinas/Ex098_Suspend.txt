@@ -1,0 +1,26 @@
+Uma cor para cada função
+
+A palavra suspend avisa que a função pode parar no meio e continuar depois.
+Para isso, ela precisa de alguém que saiba acordá-la, e só uma corrotina
+sabe. Daí a regra: suspend só chama e é chamada por suspend, ou de dentro de
+uma corrotina.
+
+    suspend fun assar(prato: String): String {
+        delay(10)
+        return "$prato no ponto"
+    }
+
+    assar("bolo")   // "bolo no ponto"
+
+O contrário é livre: uma função suspend pode chamar as comuns à vontade.
+
+A marca não faz nada rodar ao mesmo tempo. Duas chamadas seguidas acontecem
+uma depois da outra, e o código se lê de cima para baixo, como qualquer
+outro:
+
+    val a = assar("pão")
+    val b = assar("torta")
+    "$a, $b"   // "pão no ponto, torta no ponto"
+
+Onde se erra: marcar tudo com suspend. Se a função não chama nada que pausa,
+a palavra só atrapalha quem quer usá-la, e o compilador não reclama.

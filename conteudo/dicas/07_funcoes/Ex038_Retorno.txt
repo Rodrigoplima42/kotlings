@@ -1,0 +1,5 @@
+A função devolve um número, mas não avisa isso no cabeçalho.
+~
+Escreva o tipo entre os parênteses e a chave.
+~
+Assim: fun somar(a: Int, b: Int): Int {

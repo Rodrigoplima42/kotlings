@@ -1,0 +1,22 @@
+Serrar o galho em que se está
+
+Um for guarda o lugar em que está na lista. Se alguém tira um item no meio
+do caminho, esse lugar deixa de fazer sentido. Em vez de pular itens em
+silêncio, a lista percebe e lança uma exceção na volta seguinte.
+
+    val filas = mutableListOf(4, 8, 15, 16)
+    for (x in filas) filas.add(x)   // ConcurrentModificationException
+
+Além de removeAll, há o contrário, que fica só com os que servem:
+
+    val idades = mutableListOf(12, 40, 17, 25)
+    idades.retainAll { it >= 18 }
+    idades   // [40, 25]
+
+Se você não precisa mudar a lista original, o filter cria outra, e o
+problema nem aparece:
+
+    listOf(12, 40, 17).filter { it >= 18 }   // [40]
+
+Onde se erra: o engano às vezes não aparece. Se o item tirado for o
+penúltimo, o laço acaba antes de perceber, e o último não é visitado.

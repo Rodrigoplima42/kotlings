@@ -1,0 +1,24 @@
+Uma linha de montagem
+
+Cada função recebe uma lista e devolve outra. Encadeadas, elas se leem como
+uma receita: pegue isto, fique só com aquilo, transforme assim.
+
+    val compras = listOf("uva:8", "pão", "mel:30")
+    compras
+        .filter { ":" in it }
+        .map { it.substringAfter(":").toInt() }
+        .sum()   // 38
+
+A ordem muda o resultado. Um filter depois do map olha os valores já
+transformados:
+
+    listOf(1, 2, 3).map { it * 10 }.filter { it > 15 }   // [20, 30]
+    listOf(1, 2, 3).filter { it > 15 }.map { it * 10 }   // []
+
+Alguns parentes úteis: filterNot faz o contrário do filter, partition separa
+em duas listas, e mapNotNull transforma e descarta o que der null:
+
+    listOf("1", "x", "3").mapNotNull { it.toIntOrNull() }   // [1, 3]
+
+Onde se erra: usar map só para mostrar algo na tela. Ele cria uma lista que
+ninguém usa. Para isso existe o forEach.

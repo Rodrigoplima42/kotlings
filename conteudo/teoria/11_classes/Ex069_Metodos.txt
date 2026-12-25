@@ -1,0 +1,30 @@
+O objeto cuida do que é dele
+
+Uma função de uma classe enxerga as propriedades do objeto em que foi
+chamada, sem precisar recebê-las. É isso que a diferencia de uma função
+solta.
+
+    class Pilha {
+        val itens = mutableListOf<String>()
+
+        fun empilhar(item: String) { itens.add(item) }
+        fun topo() = itens.lastOrNull()
+    }
+
+    val pilha = Pilha()
+    pilha.empilhar("prato")
+    pilha.topo()   // "prato"
+
+Quando um parâmetro tem o mesmo nome de uma propriedade, this diz qual é a
+do objeto:
+
+    class Ponto(var x: Int) {
+        fun mover(x: Int) { this.x += x }
+    }
+
+    val p = Ponto(1)
+    p.mover(5)
+    p.x   // 6
+
+Onde se erra: criar, dentro da função, uma variável com o mesmo nome da
+propriedade. A do objeto fica escondida e não muda.

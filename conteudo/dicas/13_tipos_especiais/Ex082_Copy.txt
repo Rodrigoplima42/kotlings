@@ -1,0 +1,5 @@
+O pedido original não deve mudar: o quitado é outro.
+~
+Junte as duas linhas em uma, com copy().
+~
+A linha certa é: val quitado = pedido.copy(pago = true)

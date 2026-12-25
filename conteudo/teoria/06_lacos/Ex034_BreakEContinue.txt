@@ -1,0 +1,26 @@
+Mudando o rumo do laço
+
+O break e o continue evitam blocos dentro de blocos. Com o continue, você
+descarta logo o que não interessa, e o resto do bloco trata só do caso
+normal.
+
+    for (linha in listOf("a=1", "", "b=2", "fim", "c=3")) {
+        if (linha.isEmpty()) continue
+        if (linha == "fim") break
+        println(linha)
+    }
+    // a=1
+    // b=2
+
+O break combina com um laço sem fim, quando a hora de parar só se descobre
+no meio:
+
+    var n = 1
+    while (true) {
+        n *= 3
+        if (n > 50) break
+    }
+    n   // 81
+
+Onde se erra: em um while, pôr o continue antes da linha que faz o laço
+andar. O contador fica parado, e o laço não acaba mais.

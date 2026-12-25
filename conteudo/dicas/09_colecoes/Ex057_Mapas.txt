@@ -1,0 +1,5 @@
+A busca pode dar null, mas a função promete sempre um Int.
+~
+Use o ?: para dar um valor reserva.
+~
+A linha certa é: return estoque[item] ?: 0

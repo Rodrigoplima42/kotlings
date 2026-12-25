@@ -1,0 +1,5 @@
+Não há de onde o Kotlin tirar o tipo de n.
+~
+Compare com o exemplo do enunciado.
+~
+Assim: { n: Int -> n * 2 }

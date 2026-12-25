@@ -1,0 +1,10 @@
+Faça uma função por vez, de cima para baixo. As outras podem continuar com TODO().
+~
+Em ler: split(";") dá as partes, size confere quantas são, toIntOrNull() lê o valor, e
+um when no tipo escolhe entre Entrada, Saida e null.
+~
+Em saldo: extrato.sumOf { when (it) { ... } }, com is Entrada dando it.valor e
+is Saida dando -it.valor.
+~
+Em maiorGasto: filterIsInstance<Saida>() fica só com as saídas, e
+maxByOrNull { it.valor } acha a maior. Falta só pegar a descrição, com ?.

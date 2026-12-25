@@ -1,0 +1,5 @@
+O for está recebendo só o nome, que não se divide em dois.
+~
+Chame withIndex() na lista.
+~
+Assim: for ((i, nome) in podio.withIndex()) {

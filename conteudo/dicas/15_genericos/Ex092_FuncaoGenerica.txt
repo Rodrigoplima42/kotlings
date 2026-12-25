@@ -1,0 +1,5 @@
+Nem todo tipo sabe dizer qual de dois valores é o maior.
+~
+Exija que T seja um Comparable<T>.
+~
+Assim: fun <T : Comparable<T>> maior(a: T, b: T): T {

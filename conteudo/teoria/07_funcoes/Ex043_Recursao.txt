@@ -1,0 +1,27 @@
+Confiar na versão menor
+
+Para escrever uma função recursiva, responda a duas perguntas. Qual é o caso
+tão simples que a resposta é imediata? E como o caso atual se resolve, se
+alguém já tiver resolvido um menor?
+
+    fun contarDigitos(n: Int): Int {
+        if (n < 10) return 1
+        return 1 + contarDigitos(n / 10)
+    }
+
+    contarDigitos(7)      // 1
+    contarDigitos(5000)   // 4
+
+Cada chamada fica esperando a de dentro responder, e essa fila ocupa
+memória. Com milhares de chamadas, ela acaba:
+
+    fun soma(n: Int): Int = if (n == 0) 0 else n + soma(n - 1)
+
+    soma(100)         // 5050
+    soma(1_000_000)   // StackOverflowError
+
+Quando a chamada é a última coisa que a função faz, a palavra tailrec antes
+de fun manda o Kotlin transformá-la em um laço, que não gasta memória.
+
+Onde se erra: ter o caso simples, mas nunca chegar nele. Confira se cada
+passo diminui mesmo o problema.

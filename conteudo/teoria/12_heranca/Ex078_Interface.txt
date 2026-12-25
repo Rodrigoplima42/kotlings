@@ -1,0 +1,30 @@
+Capacidades, e não família
+
+Uma classe mãe diz o que um objeto é. Uma interface diz o que ele sabe
+fazer. Coisas sem nenhum parentesco podem ter a mesma capacidade.
+
+    interface Descrevivel {
+        val nome: String
+        fun descrever() = "isto é $nome"
+    }
+
+    class Cadeira : Descrevivel {
+        override val nome = "uma cadeira"
+    }
+
+    object Lua : Descrevivel {
+        override val nome = "a Lua"
+        override fun descrever() = "lá em cima está $nome"
+    }
+
+    Cadeira().descrever()   // "isto é uma cadeira"
+    Lua.descrever()         // "lá em cima está a Lua"
+
+Uma interface pode trazer funções prontas, que a classe troca se quiser. O
+que ela não pode é guardar valores: a propriedade nome é só uma exigência.
+
+Uma função que recebe uma interface aceita qualquer classe que a cumpra,
+inclusive as que ainda não foram escritas.
+
+Onde se erra: pôr funções demais em uma interface só. Quem a cumpre é
+obrigado a escrever todas.

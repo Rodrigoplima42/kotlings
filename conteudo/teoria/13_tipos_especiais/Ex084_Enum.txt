@@ -1,0 +1,26 @@
+Melhor do que um texto solto
+
+Dá para representar um estado com um texto, como "pago". Mas nada impede
+alguém de escrever "Pago" ou "pgo". Um enum fecha as opções, e um erro de
+digitação não compila.
+
+    enum class Tamanho(val litros: Double) {
+        PEQUENO(0.3), GRANDE(0.7);
+
+        fun dobro() = litros * 2
+    }
+
+    Tamanho.GRANDE.litros      // 0.7
+    Tamanho.PEQUENO.dobro()    // 0.6
+    Tamanho.GRANDE.name        // "GRANDE"
+    Tamanho.entries            // [PEQUENO, GRANDE]
+    Tamanho.valueOf("MÉDIO")   // IllegalArgumentException
+
+Cada valor pode carregar dados, e o enum pode ter funções. O ponto e vírgula
+depois da lista é um dos poucos obrigatórios em Kotlin.
+
+Os valores têm uma ordem, a da declaração, e podem ser comparados com < e >.
+
+Onde se erra: pôr um else no when sobre um enum. Quando alguém criar um
+valor novo, o else o engole. Sem ele, o compilador mostra cada lugar que
+precisa de atenção.

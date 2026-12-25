@@ -1,0 +1,27 @@
+Uma pergunta em cada ponto
+
+O ?. pergunta: há alguma coisa aqui? Se sim, segue. Se não, desiste e
+responde null, sem cair.
+
+    val sigla: String? = null
+    sigla?.lowercase()   // null
+
+    val outra: String? = "UFPE"
+    outra?.lowercase()   // "ufpe"
+
+O melhor aparece quando há vários em fila. Basta um não existir para a
+resposta toda ser null:
+
+    class Endereco(val rua: String?)
+    class Cliente(val endereco: Endereco?)
+
+    val cliente: Cliente? = Cliente(Endereco(null))
+    cliente?.endereco?.rua?.length   // null
+
+Em Java, isso seriam três if.
+
+O resultado sempre pode ser null. Mesmo que length seja um Int, o que sai de
+?.length é um Int?, e a dúvida passa adiante.
+
+Onde se erra: usar ?. em todo lugar e ficar sem saber onde estava o null. Se
+ele não deveria existir ali, é melhor descobrir cedo.

@@ -1,0 +1,26 @@
+Esperar sem ocupar ninguém
+
+Um programa passa boa parte do tempo esperando: a rede, o disco, o usuário.
+Com Thread.sleep, a thread inteira fica parada. Com delay, só a corrotina
+pausa, e a thread vai cuidar de outra.
+
+    launch {
+        delay(20)
+        println("chegou a pizza")
+    }
+    println("arrumo a mesa")
+    // arrumo a mesa
+    // chegou a pizza
+
+O launch começa outra corrotina e segue em frente. O runBlocking só termina
+quando todas as que nasceram dentro dele acabam.
+
+Por isso ele é a ponte entre o mundo comum e o das corrotinas, e aparece
+quase sempre só na main e em testes.
+
+As corrotinas vêm de uma biblioteca, kotlinx.coroutines. Aqui ela já está
+pronta para usar. Em um projeto seu, será preciso acrescentá-la às
+dependências.
+
+Onde se erra: usar Thread.sleep dentro de uma corrotina. Funciona, mas trava
+todas as outras que dividem a mesma thread.

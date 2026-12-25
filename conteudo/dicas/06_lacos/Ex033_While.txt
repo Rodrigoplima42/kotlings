@@ -1,0 +1,5 @@
+Quem muda o valor de n dentro do laço?
+~
+Diminua n no fim do bloco, depois do println.
+~
+Acrescente a linha: n--

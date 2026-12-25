@@ -1,0 +1,3 @@
+O erro aparece na segunda linha, mas o conserto é na primeira.
+~
+Troque uma letra só: val vira var.

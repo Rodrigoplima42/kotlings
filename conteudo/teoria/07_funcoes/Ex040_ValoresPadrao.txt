@@ -1,0 +1,26 @@
+Menos funções, mais opções
+
+Em Java, para ter um parâmetro opcional, é preciso escrever a mesma função
+várias vezes, uma para cada combinação. Em Kotlin, basta um valor padrão.
+
+    fun moldura(texto: String, borda: String = "*", n: Int = 1): String {
+        val lado = borda.repeat(n)
+        return "$lado$texto$lado"
+    }
+
+    moldura("oi")           // "*oi*"
+    moldura("oi", "-")      // "-oi-"
+    moldura("oi", "-", 3)   // "---oi---"
+
+O padrão é calculado a cada chamada em que falta, e pode usar os parâmetros
+que vêm antes:
+
+    fun caixa(largura: Int, altura: Int = largura) = "$largura x $altura"
+
+    caixa(4)   // "4 x 4"
+
+Os parâmetros com padrão costumam ficar no fim. Assim, quem chama pode
+simplesmente parar antes deles.
+
+Onde se erra: pular um do meio só com vírgulas. Para isso, é preciso dizer o
+nome do parâmetro, o que vem no próximo exercício.

@@ -1,0 +1,23 @@
+Uma promessa perigosa
+
+O !! diz ao compilador: eu sei que não é null, pode seguir. Ele acredita, e
+a conferência passa para a hora em que o programa roda.
+
+    val chave: String? = null
+    chave!!.length   // NullPointerException
+
+É de propósito que o sinal é feio: ele deve chamar a atenção de quem lê.
+
+Antes de usar, veja se não cabe outra coisa:
+
+- ?: com um valor reserva;
+- ?. se tudo bem não fazer nada;
+- um if que trate o caso à parte;
+- requireNotNull(chave), que cai do mesmo jeito, mas aceita uma mensagem que
+  explica o motivo.
+
+Ele se justifica quando você acabou de garantir o valor de um jeito que o
+compilador não consegue ver. Mesmo assim, é raro.
+
+Onde se erra: usar !! para calar um erro de compilação. O erro não sumiu, só
+foi adiado para a frente do usuário.

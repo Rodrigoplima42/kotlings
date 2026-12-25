@@ -1,0 +1,5 @@
+Quanto valeria maior quando a não for maior do que b?
+~
+Falta o else, com o valor do outro lado.
+~
+A linha certa é: val maior = if (a > b) a else b

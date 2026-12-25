@@ -1,0 +1,23 @@
+De uma lista para várias
+
+Sem o groupBy, seria preciso criar um mapa vazio, olhar cada item e pôr na
+lista certa, criando a lista se ainda não existisse. Ele faz tudo isso, e
+você só diz o critério.
+
+    val idades = listOf(5, 34, 12, 70)
+    idades.groupBy { it >= 18 }   // {false=[5, 12], true=[34, 70]}
+
+A chave é o que o bloco devolver, de qualquer tipo. Os itens de cada grupo
+mantêm a ordem em que estavam.
+
+Se só há dois grupos, partition é mais direto. Se cada chave tem um item só,
+associateBy dá um mapa sem listas dentro. E, para contar, existe o
+eachCount:
+
+    listOf("a", "b", "a").groupingBy { it }.eachCount()   // {a=2, b=1}
+
+O resultado é um mapa, então vale o que você já viu: buscar uma chave que
+não existe dá null.
+
+Onde se erra: esperar um grupo vazio. Se nenhum item cai em um grupo, ele
+nem aparece no mapa.

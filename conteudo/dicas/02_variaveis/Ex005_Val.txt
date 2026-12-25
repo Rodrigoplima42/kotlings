@@ -1,0 +1,5 @@
+Na primeira vez em que um nome aparece, ele precisa de uma palavra antes.
+~
+Compare com o exemplo do enunciado.
+~
+A linha certa é: val nome = "Ana"

@@ -1,0 +1,5 @@
+Ninguém declarou o n.
+~
+Ou você declara o nome, com n ->, ou usa o que já vem pronto.
+~
+Assim: numeros.map { it * 10 }

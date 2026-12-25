@@ -1,0 +1,5 @@
+A promessa do !! não foi cumprida: o texto era null.
+~
+Junte o que você viu nos dois exercícios anteriores: ?. e ?:
+~
+A linha certa é: return texto?.length ?: 0

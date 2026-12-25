@@ -1,0 +1,3 @@
+A função é chamada pelo nome da classe, mas foi escrita para ser usada em um objeto.
+~
+Coloque a função dentro de um companion object { }

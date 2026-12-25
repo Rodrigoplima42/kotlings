@@ -1,0 +1,5 @@
+Sucesso é um tipo, e não um valor com que se possa comparar.
+~
+Falta uma palavra de duas letras no começo de cada caso.
+~
+Assim: is Sucesso -> "recebido: ${r.dados}"

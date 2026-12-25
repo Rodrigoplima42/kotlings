@@ -1,0 +1,5 @@
+O for inteiro pode ser trocado por uma linha só.
+~
+Use removeAll, com a condição do if entre chaves.
+~
+A linha certa é: saldos.removeAll { it < 0 }

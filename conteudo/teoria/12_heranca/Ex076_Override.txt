@@ -1,0 +1,30 @@
+Quem responde é o objeto
+
+A variável pode ser do tipo da mãe e guardar uma filha. Ao chamar uma
+função, vale a versão do objeto que está lá, e não a do tipo da variável.
+
+    open class Conta {
+        open fun taxa() = 10
+        fun extrato() = "taxa: ${taxa()}"
+    }
+
+    class ContaJovem : Conta() {
+        override fun taxa() = 0
+    }
+
+    val contas: List<Conta> = listOf(Conta(), ContaJovem())
+    contas.map { it.extrato() }   // [taxa: 10, taxa: 0]
+
+O extrato foi escrito uma vez só, na mãe, e mesmo assim usou a taxa certa de
+cada uma.
+
+Para aproveitar a versão da mãe em vez de jogá-la fora, use super:
+
+    class ContaVip : Conta() {
+        override fun taxa() = super.taxa() / 2
+    }
+
+    ContaVip().taxa()   // 5
+
+Onde se erra: esquecer que cada função precisa do seu próprio open. O da
+classe não basta. O mesmo vale para propriedades.

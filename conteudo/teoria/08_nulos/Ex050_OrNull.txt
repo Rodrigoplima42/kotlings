@@ -1,0 +1,25 @@
+Quando falhar é normal
+
+Um usuário digitar errado não é uma surpresa, é rotina. Para o que é rotina,
+uma exceção é exagero. O Kotlin oferece pares de funções: uma cai, a outra
+devolve null.
+
+    val vazia = listOf<Int>()
+    vazia.first()         // NoSuchElementException
+    vazia.firstOrNull()   // null
+    vazia.maxOrNull()     // null
+
+    "3.5".toDoubleOrNull()   // 3.5
+    "3,5".toDoubleOrNull()   // null
+
+Como o resultado é null, tudo o que você já viu se encaixa:
+
+    "oito".toIntOrNull() ?: 0   // 0
+
+Use a versão que cai quando a falha indica um engano no próprio programa.
+Ali, seguir em frente com um valor inventado só esconderia o problema.
+
+Onde se erra: esquecer os espaços. O texto precisa ser só o número:
+
+    " 42".toIntOrNull()          // null
+    " 42".trim().toIntOrNull()   // 42

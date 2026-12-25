@@ -1,0 +1,5 @@
+Para o Kotlin, o texto acabou logo depois de disse.
+~
+As duas aspas em volta de oi precisam da barra antes.
+~
+Assim: \"oi\"

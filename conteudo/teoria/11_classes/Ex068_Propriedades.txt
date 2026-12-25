@@ -1,0 +1,26 @@
+Três jeitos de receber
+
+No construtor, o que vem antes do nome decide o destino do valor:
+
+    class Conta(val numero: Int, var dono: String, senha: String) {
+        val tamanhoDaSenha = senha.length
+    }
+
+    val c = Conta(7, "Ivo", "s3gredo")
+    c.dono = "Lia"
+    c.dono             // "Lia"
+    c.tamanhoDaSenha   // 7
+    c.numero = 8       // não compila
+    c.senha            // não compila
+
+Com val, é guardado e só pode ser lido. Com var, também pode mudar. Sem
+nada, serve para montar o objeto e depois desaparece: os cálculos iniciais
+podem usá-lo, mas ninguém mais.
+
+Os parâmetros também aceitam valor padrão e podem ser passados pelo nome,
+como em qualquer função.
+
+Se a classe não tem nada além disso, as chaves podem ser deixadas de fora.
+
+Onde se erra: esquecer o val e só descobrir na hora de usar. O erro aparece
+longe da classe, na linha que tenta ler a propriedade.

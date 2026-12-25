@@ -1,0 +1,29 @@
+Ter em vez de ser
+
+Um conselho antigo de programação diz: prefira compor a herdar. Em vez de
+estender uma classe, guarde um objeto dela e repasse as chamadas. O problema
+é que repassar uma a uma é cansativo. O by faz isso por você.
+
+    interface Voz {
+        fun falar(): String
+        fun cantar(): String
+    }
+
+    class Calma : Voz {
+        override fun falar() = "olá"
+        override fun cantar() = "lá lá"
+    }
+
+    class Alta(voz: Voz) : Voz by voz {
+        override fun cantar() = "LÁ LÁ!"
+    }
+
+    val v = Alta(Calma())
+    v.falar()    // "olá"
+    v.cantar()   // "LÁ LÁ!"
+
+Só funciona com interfaces. A mesma palavra também aparece em propriedades:
+by lazy só calcula o valor quando alguém o lê.
+
+Onde se erra: esperar que o objeto de dentro use a versão nova. A Calma não
+sabe que está embrulhada em uma Alta.

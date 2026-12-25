@@ -1,0 +1,28 @@
+Guardar ou calcular
+
+Uma propriedade pode ser um valor guardado ou uma conta. Para quem usa, as
+duas parecem iguais. A diferença aparece quando os dados mudam.
+
+    class Tanque(var litros: Double) {
+        val inicial = litros
+        val vazio get() = litros == 0.0
+        val texto: String
+            get() = "$litros L"
+    }
+
+    val t = Tanque(40.0)
+    t.litros = 0.0
+    t.inicial   // 40.0
+    t.vazio     // true
+    t.texto     // "0.0 L"
+
+Quem usa get não ocupa espaço, mas refaz a conta a cada leitura.
+
+Propriedade ou função? Se é barato e parece uma característica do objeto,
+uma propriedade. Se demora ou muda algo, uma função.
+
+Existe um meio-termo: by lazy calcula na primeira leitura e guarda para as
+próximas.
+
+Onde se erra: usar o sinal de igual em algo que depende de uma var. O valor
+é o do momento em que o objeto nasceu.

@@ -1,0 +1,30 @@
+Perguntar antes de afirmar
+
+Há três palavras para lidar com um valor de tipo incerto:
+
+    val coisa: Any = 42
+    coisa is Int         // true
+    coisa !is String     // true
+    coisa as? String     // null
+    coisa as String      // ClassCastException
+
+O is pergunta. O as afirma, e cai se for mentira. O as? tenta e devolve
+null.
+
+Depois de um is, não é preciso converter: o Kotlin já sabe. É o mesmo smart
+cast do null.
+
+    fun dobro(x: Any): Any = when (x) {
+        is Int -> x * 2
+        is String -> x + x
+        is List<*> -> x + x
+        else -> "?"
+    }
+
+    dobro("la")        // "lala"
+    dobro(listOf(1))   // [1, 1]
+
+O asterisco quer dizer uma lista de qualquer coisa.
+
+Onde se erra: usar is o tempo todo. Costuma ser sinal de que falta uma
+função na interface, para cada classe responder do seu jeito.

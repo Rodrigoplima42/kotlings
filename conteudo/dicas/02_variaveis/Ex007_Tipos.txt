@@ -1,0 +1,3 @@
+Com aspas, 30 é um texto, e não um número.
+~
+Tire as aspas: val idade: Int = 30

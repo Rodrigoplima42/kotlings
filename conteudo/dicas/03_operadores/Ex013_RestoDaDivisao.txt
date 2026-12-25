@@ -1,0 +1,5 @@
+A conta dos minutos está igual à das horas.
+~
+O que interessa é o que sobra depois de tirar as horas inteiras.
+~
+Use % no lugar de / na linha de minutos.

@@ -1,0 +1,20 @@
+A barra que muda o sentido
+
+Dentro de um texto, a barra invertida avisa que o próximo sinal é especial.
+Os mais usados:
+
+    println("a\tb")      // a	b
+    "linha 1\nlinha 2"   // "linha 1\nlinha 2"
+    "\"".length          // 1
+    "C:\\fotos"          // "C:\\fotos"
+    "\u00e7"             // "ç"
+
+O \" é uma aspa, o \\ é uma barra só, e o \u seguido de quatro dígitos é
+qualquer caractere pelo código dele. Repare no length: a barra some, e sobra
+um caractere só.
+
+Em Kotlin, existe ainda o \$, para escrever um cifrão que não deve ser
+trocado por um valor. Você verá por quê nos exercícios de texto.
+
+Onde se erra: caminhos do Windows, como "C:\novo". O \n do meio vira uma
+quebra de linha. Dobre as barras.

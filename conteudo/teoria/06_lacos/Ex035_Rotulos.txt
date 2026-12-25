@@ -1,0 +1,25 @@
+Dando nome a um laço
+
+Um rótulo é um nome seguido de @, posto antes do laço. Com ele, o break e o
+continue sabem de qual laço você está falando.
+
+    var visitados = 0
+    fora@ for (x in 1..3) {
+        for (y in 1..3) {
+            if (y == 2) continue@fora
+            visitados++
+        }
+    }
+    visitados   // 3
+
+A cada x, só o primeiro y conta: no segundo, o continue passa para o próximo
+x.
+
+Rótulos resolvem, mas não são comuns. Muitas vezes fica mais claro pôr os
+laços em uma função e sair com return, que encerra todos de uma vez.
+
+O mesmo sinal aparece em outro lugar: return@forEach sai só do bloco de um
+forEach, e não da função inteira.
+
+Onde se erra: escrever um espaço antes do @. O rótulo é externo@, tudo
+junto, e no uso é break@externo, também sem espaços.

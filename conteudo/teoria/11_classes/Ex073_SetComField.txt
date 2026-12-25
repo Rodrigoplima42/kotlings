@@ -1,0 +1,28 @@
+O lugar onde o valor mora
+
+Em Java, é costume escrever getNome e setNome para cada campo. Em Kotlin,
+toda propriedade já tem os dois, escondidos. Você só os escreve se quiser
+mudar o que fazem.
+
+    class Etiqueta {
+        var trocas = 0
+        var texto = ""
+            set(value) {
+                field = value.trim()
+                trocas++
+            }
+    }
+
+    val e = Etiqueta()
+    e.texto = "  frágil "
+    e.texto    // "frágil"
+    e.trocas   // 1
+
+O nome value é só um costume, e pode ser outro. Já field é uma palavra
+especial, que só existe dentro de get e set.
+
+Quem lê ou escreve e.texto não sabe que há código no meio. Então mantenha
+esse código simples.
+
+Onde se erra: contar com o set logo no início. O valor inicial vai direto
+para o lugar dele, sem passar por ali. Por isso trocas é 1, e não 2.

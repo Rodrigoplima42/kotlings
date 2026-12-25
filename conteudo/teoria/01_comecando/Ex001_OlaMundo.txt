@@ -1,0 +1,20 @@
+Por onde tudo começa
+
+Quando você roda um programa, o Kotlin procura uma função chamada main e
+executa o que está dentro dela, linha por linha, de cima para baixo. Quando
+a main acaba, o programa acaba.
+
+O println escreve um valor e pula de linha. O print só escreve:
+
+    print("um ")
+    print("dois ")
+    println(1 + 2)
+    // um dois 3
+
+O que está entre aspas sai como foi escrito. O que está sem aspas é
+calculado antes, e por isso 1 + 2 virou 3.
+
+O ponto e vírgula do fim da linha, obrigatório em Java, existe em Kotlin,
+mas ninguém usa. O fim da linha já basta.
+
+Onde se erra: maiúsculas e minúsculas contam. Println e printLn não existem.

@@ -1,0 +1,23 @@
+A anatomia de uma função
+
+Uma função tem quatro partes: a palavra fun, o nome, os parênteses e o bloco
+entre chaves. Nos parênteses fica o que ela recebe. Vazios, ela não recebe
+nada, mas os parênteses continuam ali.
+
+    fun despedida() {
+        println("Tchau!")
+    }
+
+    despedida()
+    // Tchau!
+
+A main é uma função como as outras. A única diferença é que ninguém no seu
+código a chama: quem faz isso é o próprio Kotlin, ao começar.
+
+Você também vai encontrar por aí esta forma, que recebe o que foi escrito na
+linha de comando depois do nome do programa:
+
+    fun main(args: Array<String>)
+
+Onde se erra: escrever Main. Com letra maiúscula, é outra função, e o
+programa não acha por onde começar.

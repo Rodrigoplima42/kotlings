@@ -1,0 +1,23 @@
+O critério é seu
+
+O sorted só funciona com o que tem uma ordem natural, como números e textos.
+Para o resto, diga o que comparar:
+
+    val notas = listOf("Rui" to 9, "Bel" to 4)
+    notas.sortedBy { it.second }             // [(Bel, 4), (Rui, 9)]
+    notas.sortedByDescending { it.first }    // [(Rui, 9), (Bel, 4)]
+
+Quando há empate, a ordem original é mantida. Para desempatar por outro
+critério, junte os dois com compareBy:
+
+    val nomes = listOf("Rui", "Ana", "Beatriz", "Eva")
+    val criterio = compareBy<String>({ it.length }, { it })
+    nomes.sortedWith(criterio)   // [Ana, Eva, Rui, Beatriz]
+
+Já o sort, sem ed no fim, muda a própria lista, e só existe nas mutáveis.
+
+Onde se erra: a ordem alfabética do computador segue o código de cada letra.
+As maiúsculas vêm antes de todas as minúsculas, e as letras com acento,
+depois:
+
+    listOf("b", "Z", "a", "é").sorted()   // [Z, a, b, é]

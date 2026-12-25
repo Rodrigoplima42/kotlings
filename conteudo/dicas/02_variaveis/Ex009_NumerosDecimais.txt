@@ -1,0 +1,3 @@
+O 5 do jeito que está é um Int.
+~
+Escreva o número com uma casa decimal, usando ponto: 5.0

@@ -1,0 +1,24 @@
+Uma conta com cara de propriedade
+
+A classe já está pronta, com um espaço certo para cada coisa que guarda. Uma
+extensão não tem como abrir um espaço novo. Ela só pode calcular a partir do
+que já existe.
+
+    val Int.minutos get() = this * 60
+
+    5.minutos   // 300
+
+    val <T> List<T>.meio: T
+        get() = this[size / 2]
+
+    listOf("a", "b", "c").meio   // "b"
+
+Funções de extensão fariam o mesmo, com parênteses. A escolha segue a regra
+de sempre: propriedade para o que é uma característica barata de calcular,
+função para o resto.
+
+A propriedade pode ser var, se o set também tiver onde guardar. Em uma lista
+mutável, por exemplo, ele pode mudar um item.
+
+Onde se erra: esquecer que a conta é refeita a cada leitura. Dentro de um
+laço, guarde o resultado em uma val.

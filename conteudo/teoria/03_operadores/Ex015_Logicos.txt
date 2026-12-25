@@ -1,0 +1,26 @@
+Só o necessário
+
+Os operadores && e || param assim que sabem a resposta. Se o lado esquerdo
+do && é falso, o direito nem é olhado. Isso permite proteger uma conta
+perigosa:
+
+    val pessoas = 0
+    pessoas > 0 && 100 / pessoas > 10   // false
+
+Se os dois lados fossem sempre calculados, a divisão por zero derrubaria o
+programa.
+
+O && é feito antes do ||, como a multiplicação antes da soma:
+
+    true || false && false     // true
+    (true || false) && false   // false
+
+Os parênteses deixam a intenção clara, mesmo quando não são obrigatórios.
+
+Onde se erra: negar uma condição composta. O contrário de ser maior de idade
+e ter ingresso é ser menor de idade ou não ter ingresso. O && vira ||, e
+cada lado é negado:
+
+    val a = true
+    val b = false
+    !(a && b) == (!a || !b)   // true

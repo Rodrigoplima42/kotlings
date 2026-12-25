@@ -1,0 +1,5 @@
+Trate o null antes da linha que já existe.
+~
+Se texto for igual a null, a função pode devolver a resposta ali mesmo.
+~
+Acrescente no começo: if (texto == null) return "silêncio"

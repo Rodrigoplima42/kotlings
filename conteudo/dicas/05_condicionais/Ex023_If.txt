@@ -1,0 +1,3 @@
+Falta algo em volta da condição.
+~
+A linha certa é: if (temperatura > 37) {

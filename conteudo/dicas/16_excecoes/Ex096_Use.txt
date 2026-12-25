@@ -1,0 +1,5 @@
+O encher() lança uma exceção, e a linha do close() nem chega a rodar.
+~
+Troque as três linhas do try por uma, com use.
+~
+A linha certa é: Torneira().use { it.encher() }

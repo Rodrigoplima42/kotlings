@@ -1,0 +1,25 @@
+Unidades que não se misturam
+
+Em 1999, uma sonda da NASA se perdeu em Marte porque um programa usava
+unidades inglesas e outro, métricas. Para os dois, era só um número.
+
+    @JvmInline
+    value class Reais(val centavos: Long) {
+        operator fun plus(outro: Reais) = Reais(centavos + outro.centavos)
+    }
+
+    @JvmInline
+    value class Pontos(val total: Long)
+
+    Reais(150) + Reais(50)    // Reais(centavos=200)
+    Reais(150) + Pontos(50)   // não compila
+
+Com uma classe comum, cada valor seria um objeto a mais na memória. Com
+value, o compilador costuma guardar só o número e usa o tipo apenas para
+conferir.
+
+Ela só pode ter uma propriedade no construtor, e tem que ser val. Mas pode
+ter funções e um bloco init, para recusar valores inválidos.
+
+Onde se erra: tirar o valor de dentro cedo demais. Se o resto do programa
+usa .total em todo lugar, a proteção acabou.

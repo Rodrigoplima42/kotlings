@@ -1,0 +1,23 @@
+Por que o Kotlin não converte
+
+Em muitas linguagens, um inteiro vira decimal sem você notar. O Kotlin
+prefere que isso apareça no código, porque é nessas trocas silenciosas que
+os números perdem precisão.
+
+    val peso: Double = 70   // não compila
+    val altura = 1.75       // 1.75
+
+A exigência é só ao guardar ou entregar um valor. Em uma conta, os dois
+tipos podem se misturar, e o resultado é Double:
+
+    3 * 1.5    // 4.5
+    10 - 0.5   // 9.5
+
+O separador é sempre o ponto. A vírgula, em Kotlin, separa itens.
+
+O Double não guarda todos os números exatamente:
+
+    0.1 + 0.2   // 0.30000000000000004
+
+Onde se erra: usar Double para dinheiro. Guarde os centavos em um Int ou em
+um Long, ou use BigDecimal, que faz a conta exata.

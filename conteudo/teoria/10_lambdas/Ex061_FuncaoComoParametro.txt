@@ -1,0 +1,23 @@
+Entregar um comportamento
+
+Uma função que recebe outra deixa um pedaço do trabalho para quem chama. Ela
+cuida do quando e do quantas vezes, e a lambda, do quê.
+
+    fun tentar(vezes: Int, tarefa: (Int) -> Boolean): String {
+        for (n in 1..vezes) {
+            if (tarefa(n)) return "deu certo na $n"
+        }
+        return "desisti"
+    }
+
+    tentar(5) { it * it > 10 }   // "deu certo na 4"
+    tentar(2) { false }          // "desisti"
+
+O tipo (Int) -> Boolean diz: recebe um Int e devolve um Boolean.
+
+A lambda fora dos parênteses é só uma forma de escrever. Se ela for o único
+argumento, os parênteses somem de vez, e é por isso que filter { ... }
+parece parte da linguagem. É uma função comum.
+
+Onde se erra: chamar a função na hora de entregá-la. Com parênteses, vai o
+resultado, e não a função.

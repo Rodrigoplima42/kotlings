@@ -1,0 +1,28 @@
+Uma tabela de respostas
+
+O when olha os casos de cima para baixo e para no primeiro que serve. Não há
+break: ao contrário do switch de Java e de C, um caso nunca escorre para o
+próximo.
+
+    val mes = 2
+    val dias = when (mes) {
+        2 -> 28
+        4, 6, 9, 11 -> 30
+        else -> 31
+    }
+    dias   // 28
+
+Depois da seta pode vir um valor ou um bloco. Em um bloco, vale a última
+linha.
+
+O when também serve só para dar ordens, sem ninguém guardar o resultado. E
+os casos não precisam ser números: textos, letras e até outras variáveis
+servem.
+
+    when ("sair".uppercase()) {
+        "SAIR" -> println("tchau")
+        "AJUDA" -> println("leia o manual")
+    }
+    // tchau
+
+Onde se erra: repetir um valor em dois casos. O segundo nunca será usado.

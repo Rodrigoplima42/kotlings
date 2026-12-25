@@ -1,0 +1,25 @@
+Parece da classe, mas não é
+
+Uma extensão é uma função comum com uma escrita mais agradável. O Kotlin não
+altera a classe: ele só deixa você pôr o primeiro parâmetro antes do ponto.
+
+    fun List<Int>.media() = if (isEmpty()) 0.0 else sum().toDouble() / size
+
+    listOf(4, 7).media()     // 5.5
+    listOf<Int>().media()    // 0.0
+
+Muito do que você já usou é assim: trimIndent, sortedBy e toIntOrNull são
+extensões, escritas em cima das classes de Java.
+
+Ela só enxerga o que é público. Se a classe já tiver uma função igual, vale
+a da classe.
+
+O tipo antes do ponto pode aceitar null, e aí a própria função cuida do
+caso:
+
+    fun String?.ouTraco() = this ?: "-"
+
+    null.ouTraco()   // "-"
+
+Onde se erra: criar extensões demais em tipos muito usados. Uma função sobre
+notas fiscais aparecendo em todo String confunde quem procura.

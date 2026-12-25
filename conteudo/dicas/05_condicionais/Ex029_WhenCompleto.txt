@@ -1,0 +1,5 @@
+O que cor valeria para a letra x?
+~
+Falta um último caso, que pega todo o resto.
+~
+Acrescente: else -> "desconhecida"

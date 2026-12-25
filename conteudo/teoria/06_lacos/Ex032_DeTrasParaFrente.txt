@@ -1,0 +1,26 @@
+A direção da faixa
+
+Uma faixa com .. significa: do primeiro, subindo, até o último. Se o
+primeiro já é maior, não há nada no caminho, e ela fica vazia. O Kotlin não
+adivinha que você quer descer.
+
+    (5..1).toList()       // []
+    (5 downTo 1).toList() // [5, 4, 3, 2, 1]
+
+O step escolhe o tamanho do passo, nas duas direções. Se a conta não cair
+certinho no fim, a faixa para antes:
+
+    (1..10 step 4).toList()       // [1, 5, 9]
+    (9 downTo 0 step 4).toList()  // [9, 5, 1]
+
+O passo é sempre positivo, mesmo para descer, porque a direção já está no
+downTo:
+
+    9 downTo 0 step -3   // IllegalArgumentException
+
+Para virar uma faixa ou uma lista ao contrário, há o reversed():
+
+    listOf("a", "b").reversed()   // [b, a]
+
+Onde se erra: calcular as pontas e não conferir. Se a primeira ficar maior
+do que a segunda, o laço some sem dar erro.

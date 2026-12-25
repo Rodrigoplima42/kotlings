@@ -1,0 +1,5 @@
+O valor obtido não é um número: é uma função guardada.
+~
+Ou o igual, ou as chaves. Os dois juntos, não.
+~
+Tire as chaves: = largura * altura

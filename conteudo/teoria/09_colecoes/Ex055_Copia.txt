@@ -1,0 +1,29 @@
+O endereço e a casa
+
+Uma variável não guarda a lista. Guarda o caminho até ela, como um endereço
+em um papel. Copiar o papel não constrói outra casa.
+
+    val a = mutableListOf("x")
+    val b = a
+    b.add("y")
+    a         // [x, y]
+    a === b   // true
+
+O mesmo vale ao entregar a lista a uma função: ela recebe o endereço e pode
+mexer na lista de quem chamou.
+
+    fun limpar(itens: MutableList<String>) { itens.clear() }
+
+    limpar(a)
+    a.size   // 0
+
+O toList e o toMutableList criam outra lista, mas não copiam os itens. Se
+eles também puderem mudar, os dois lados veem a mudança:
+
+    val linhas = listOf(mutableListOf(1))
+    val outras = linhas.toList()
+    outras[0].add(2)
+    linhas   // [[1, 2]]
+
+Onde se erra: achar que uma val protege o conteúdo. Ela só impede trocar o
+endereço.

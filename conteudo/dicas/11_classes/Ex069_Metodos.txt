@@ -1,0 +1,5 @@
+A conta é feita, mas o resultado é jogado fora.
+~
+Guarde o resultado de volta em valor.
+~
+Pode ser valor = valor + 1, valor += 1 ou valor++

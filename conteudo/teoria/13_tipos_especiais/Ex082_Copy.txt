@@ -1,0 +1,28 @@
+O valor que não muda
+
+Se um objeto nunca muda, você pode entregá-lo a qualquer função e guardá-lo
+em qualquer lugar sem medo. Quem quiser um diferente cria outro. O copy
+torna isso barato de escrever.
+
+    data class Reserva(val nome: String, val dias: Int, val cafe: Boolean)
+
+    val r = Reserva("Lia", 3, true)
+    val maior = r.copy(dias = 5)
+    maior   // Reserva(nome=Lia, dias=5, cafe=true)
+    r       // Reserva(nome=Lia, dias=3, cafe=true)
+
+Dá para mudar mais de uma propriedade na mesma chamada. Sem nenhuma, sai uma
+cópia igual.
+
+A cópia é rasa. Se uma propriedade for uma lista mutável, as duas versões
+ficam com a mesma:
+
+    data class Turma(val alunos: MutableList<String>)
+
+    val t1 = Turma(mutableListOf("Ana"))
+    val t2 = t1.copy()
+    t2.alunos.add("Rui")
+    t1.alunos   // [Ana, Rui]
+
+Onde se erra: chamar copy e não guardar o resultado. Como em toda função que
+cria algo novo, o original continua igual.

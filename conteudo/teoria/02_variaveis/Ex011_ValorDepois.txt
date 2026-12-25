@@ -1,0 +1,25 @@
+O Kotlin confere todos os caminhos
+
+Uma variável sem valor não vale zero nem null: ela não vale nada, e lê-la
+seria um erro. O compilador acompanha cada caminho do programa para garantir
+que ninguém faça isso.
+
+    val frete: Int
+    val longe = true
+    if (longe) {
+        frete = 20
+    } else {
+        frete = 5
+    }
+    frete   // 20
+
+Os dois lados do if dão um valor, então ele aceita. Se faltasse um lado,
+haveria um caminho sem valor, e o programa não compilaria.
+
+Repare que frete é val. Pode receber o valor depois, mas uma vez só.
+
+Na prática, há um jeito mais curto, que você verá em breve: o próprio if
+pode dar o valor.
+
+Onde se erra: dar um valor falso só para o erro sumir, como 0. O erro some,
+e o engano fica escondido.

@@ -1,0 +1,27 @@
+Falar da função sem chamá-la
+
+Os dois sinais :: apontam para uma função, uma propriedade ou até um
+construtor. O resultado é um valor, que pode ir para onde caberia uma
+lambda.
+
+    listOf("sol", "lua cheia").map(String::length)   // [3, 9]
+    listOf(3, 1).forEach(::println)
+    // 3
+    // 1
+
+Com o nome da classe, você aponta para o construtor, e cada item vira um
+objeto:
+
+    data class Tag(val nome: String)
+
+    listOf("novo").map(::Tag)   // [Tag(nome=novo)]
+
+A função apontada precisa ter a forma certa. O filter quer algo que receba
+um item e devolva um Boolean.
+
+Repare que, nesse caso, se usam parênteses, e não chaves. Entre chaves, você
+estaria criando uma lambda que devolve a referência, e não usando a
+referência.
+
+Onde se erra: exagerar. Se a função só seria usada ali, uma lambda curta é
+mais fácil de ler.

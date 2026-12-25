@@ -1,0 +1,3 @@
+Conte os parênteses da linha do println.
+~
+Todo parêntese que abre precisa fechar: println("Olá, mundo!")

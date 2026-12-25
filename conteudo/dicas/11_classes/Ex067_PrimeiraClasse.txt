@@ -1,0 +1,3 @@
+Gato é o molde. Falta criar um gato de verdade.
+~
+Acrescente os parênteses: Gato()

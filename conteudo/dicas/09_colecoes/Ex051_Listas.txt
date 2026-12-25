@@ -1,0 +1,3 @@
+Um dos itens não é um número.
+~
+Tire as aspas do 3.

@@ -1,0 +1,5 @@
+9 também é maior do que 6, e essa condição vem primeiro.
+~
+A condição mais exigente precisa ficar em cima.
+~
+Troque os dois primeiros casos de lugar.

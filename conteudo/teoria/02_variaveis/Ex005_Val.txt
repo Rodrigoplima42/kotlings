@@ -1,0 +1,18 @@
+Dar nome às coisas
+
+Uma val é um nome para um valor. O nome vem à esquerda do sinal de igual, e
+o valor, à direita. Daí em diante, escrever o nome é o mesmo que escrever o
+valor:
+
+    val largura = 4
+    val altura = 3
+    largura * altura   // 12
+
+O sinal de igual aqui não é uma pergunta, é uma ordem: guarde isto com este
+nome.
+
+O costume é começar com letra minúscula e juntar as palavras com maiúsculas,
+como em precoTotal. O nome não pode ter espaços nem começar com número.
+
+Onde se erra: usar um nome fora do bloco em que ele nasceu. O que é
+declarado entre { e } só existe ali dentro.

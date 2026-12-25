@@ -1,0 +1,23 @@
+Faixas valem para muita coisa
+
+Uma faixa é um valor como outro qualquer. Dá para guardá-la, perguntar por
+ela e percorrê-la.
+
+    val comercial = 8..18
+    12 in comercial    // true
+    20 !in comercial   // true
+
+O in é mais curto e mais claro do que duas comparações com &&. E funciona
+com tudo o que tem ordem, além das coleções:
+
+    'q' in 'a'..'z'               // true
+    1.5 in 1.0..2.0               // true
+    "uva" in listOf("uva", "kiwi")   // true
+
+Se o último valor não deve entrar, use ..< no lugar dos dois pontos:
+
+    10 in 0..<10   // false
+
+Onde se erra: deixar um buraco entre as faixas de um when. Com decimais,
+11.5 não está nem em 0.0..11.0 nem em 12.0..17.0, e cai no else sem ninguém
+notar.

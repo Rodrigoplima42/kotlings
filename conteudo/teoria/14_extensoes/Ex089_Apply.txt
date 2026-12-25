@@ -1,0 +1,26 @@
+Cinco funções parecidas
+
+Elas se chamam funções de escopo, e diferem em duas coisas: como o objeto
+aparece no bloco e o que devolvem.
+
+- let: chama de it, devolve o resultado do bloco;
+- also: chama de it, devolve o objeto;
+- run e with: chamam de this, devolvem o resultado do bloco;
+- apply: chama de this, devolve o objeto.
+
+    val nomes = mutableListOf("Rui")
+    nomes.also { it.add("Eva") }     // [Rui, Eva]
+    nomes.run { size * 10 }          // 20
+    with(nomes) { first() + size }   // "Rui2"
+
+O this pode ficar subentendido, e por isso size aparece sozinho.
+
+Na prática: apply para preparar um objeto, let para tratar um valor que pode
+ser null, also para um efeito a mais no meio de uma sequência, como mostrar
+algo na tela.
+
+    val soma = listOf(1, 2).also { println("somando $it") }.sum()
+    // somando [1, 2]
+
+Onde se erra: pôr uma dentro da outra. Depois de duas, ninguém sabe mais
+quem é this e quem é it.

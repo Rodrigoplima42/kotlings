@@ -1,0 +1,25 @@
+Precisa mesmo da posição?
+
+Quem vem de C ou de Java costuma percorrer posições e, com elas, buscar o
+item. Em Kotlin, o caminho normal é ir direto aos itens. Quando a posição
+também importa, há várias formas:
+
+    val cores = listOf("azul", "rosa")
+    for (i in cores.indices) println("$i ${cores[i]}")
+    // 0 azul
+    // 1 rosa
+
+    cores.forEachIndexed { i, cor -> println("$i $cor") }
+    // 0 azul
+    // 1 rosa
+
+O par entre parênteses de um for se chama desestruturação: um objeto é
+aberto em dois nomes. Ele também serve para percorrer duas listas juntas,
+com zip:
+
+    for ((cor, codigo) in cores.zip(listOf(10, 20))) println("$cor=$codigo")
+    // azul=10
+    // rosa=20
+
+Onde se erra: a ordem dentro dos parênteses. A posição vem primeiro, e o
+item, depois.

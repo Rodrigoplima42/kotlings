@@ -1,0 +1,23 @@
+Igual ou chaves
+
+As duas formas existem para situações diferentes. Com chaves, a função é uma
+sequência de passos, e o return diz o que sai. Com o sinal de igual, ela é
+uma expressão: o que está à direita é a resposta.
+
+    fun cubo(n: Int) = n * n * n
+
+    fun parOuImpar(n: Int) = if (n % 2 == 0) "par" else "ímpar"
+
+    cubo(3)         // 27
+    parOuImpar(7)   // "ímpar"
+
+O tipo de retorno pode ser descoberto, mas em funções usadas por outras
+pessoas é boa ideia escrevê-lo.
+
+E as chaves depois do igual? Em Kotlin, um bloco solto entre chaves é um
+valor: uma função guardada, para ser chamada depois. Você verá para que
+serve nos exercícios sobre lambdas. O programa compila, mas o que a função
+devolve não é a conta.
+
+Onde se erra: quem vem de JavaScript, em que => { } é comum, cai nessa toda
+hora.

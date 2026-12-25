@@ -1,0 +1,25 @@
+Um texto que parece com o resultado
+
+Entre três aspas, as quebras de linha são de verdade, e a barra invertida
+não tem nada de especial. É bom para mensagens longas, consultas e JSON:
+
+    """C:\novo\teste"""            // "C:\novo\teste"
+    """{ "nome": "Rita" }"""       // "{ "nome": "Rita" }"
+
+O $ continua valendo, então dá para pôr valores no meio.
+
+O problema é o recuo. Para o código ficar alinhado, você empurra o texto
+para a direita, e esses espaços entram nele. O trimIndent() acha o menor
+recuo entre as linhas e o tira de todas. Assim, um recuo a mais continua lá:
+
+    val lista = """
+        frutas
+          uva
+        """.trimIndent()
+    lista   // "frutas\n  uva"
+
+Outra opção é o trimMargin(), que corta tudo até uma barra vertical em cada
+linha.
+
+Onde se erra: esquecer que o texto tem uma quebra logo depois das aspas de
+abertura. O trimIndent() também cuida dela.

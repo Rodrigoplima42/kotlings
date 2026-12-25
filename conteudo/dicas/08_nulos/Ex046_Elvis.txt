@@ -1,0 +1,5 @@
+Um null dentro de um texto vira a palavra null.
+~
+Dê a quem um valor reserva.
+~
+A linha certa é: val quem = nome ?: "visitante"

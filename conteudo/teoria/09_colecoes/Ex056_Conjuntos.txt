@@ -1,0 +1,29 @@
+Pertencer ou não
+
+Em um conjunto, a pergunta que importa é se algo está nele ou não. Quantas
+vezes foi posto não faz diferença.
+
+    val lidos = mutableSetOf(10, 20)
+    lidos.add(30)   // true
+    lidos.add(10)   // false
+    lidos           // [10, 20, 30]
+
+Repare que o add conta se a coleção mudou, o que serve para perceber
+repetições.
+
+Os conjuntos também se combinam:
+
+    val a = setOf(1, 2, 3)
+    val b = setOf(3, 4)
+    a union b       // [1, 2, 3, 4]
+    a intersect b   // [3]
+    a - b           // [1, 2]
+
+Para só tirar as repetidas de uma lista, use distinct():
+
+    listOf(5, 5, 6).distinct()   // [5, 6]
+
+Procurar em um conjunto grande é muito mais rápido do que em uma lista, que
+precisa olhar um item de cada vez.
+
+Onde se erra: pedir um item pela posição. Um conjunto não tem posições.

@@ -1,0 +1,25 @@
+Preguiça que compensa
+
+Em uma lista, cada etapa trabalha com todos os itens e cria outra lista
+antes de passar adiante. Em uma sequência, cada item percorre o caminho
+inteiro sozinho, e só se alguém precisar dele.
+
+    val vistos = mutableListOf<Int>()
+    val achado = (1..1000).asSequence()
+        .map { vistos.add(it); it * it }
+        .first { it > 20 }
+    achado   // 25
+    vistos   // [1, 2, 3, 4, 5]
+
+Dos mil números, só cinco foram tocados. Com uma lista, seriam os mil.
+
+Nada acontece até uma função pedir o resultado, como toList, first, sum ou
+count. Sozinhos, map e filter só anotam o que fazer.
+
+O generateSequence para se o bloco devolver null:
+
+    val metades = generateSequence(20) { if (it > 5) it / 2 else null }
+    metades.toList()   // [20, 10, 5]
+
+Onde se erra: usar sequências em tudo. Com poucos itens, uma lista comum é
+igual ou mais rápida.

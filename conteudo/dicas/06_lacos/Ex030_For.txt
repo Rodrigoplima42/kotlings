@@ -1,0 +1,3 @@
+Compare com o exemplo do enunciado: o que há entre o nome e a faixa?
+~
+Troque o = por in

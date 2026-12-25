@@ -1,0 +1,5 @@
+Kotlin tem 6 letras, nas posições de 0 a 5.
+~
+A última posição é uma a menos do que o tamanho.
+~
+Também existe um jeito pronto: palavra.last()

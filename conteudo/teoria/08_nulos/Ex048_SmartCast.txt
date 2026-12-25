@@ -1,0 +1,29 @@
+O compilador que presta atenção
+
+Depois de um if que descarta o null, o Kotlin trata a variável como se
+tivesse outro tipo. Isso se chama smart cast, uma conversão esperta.
+
+    fun iniciais(nome: String?): String {
+        if (nome.isNullOrBlank()) return "?"
+        return nome.first().toString()
+    }
+
+    iniciais("Rute")   // "R"
+    iniciais(null)     // "?"
+
+Funciona com && também, porque o lado direito só roda se o esquerdo for
+verdadeiro:
+
+    val cep: String? = "50000"
+    cep != null && cep.length == 5   // true
+
+O Kotlin só confia no que não pode mudar escondido. Uma var de um objeto
+pode ser trocada por outra parte do programa entre a conferência e o uso:
+
+    class Carta(var texto: String?)
+
+    val carta = Carta("oi")
+    if (carta.texto != null) carta.texto.length   // não compila
+
+Onde se erra: justamente aí, com as propriedades var. A saída é copiar o
+valor para uma val e conferir a cópia.

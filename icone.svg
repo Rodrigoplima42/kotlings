@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="kotlings">
+  <title>kotlings</title>
+  <circle cx="120" cy="120" r="112" fill="#C2419B"/>
+  <circle cx="120" cy="120" r="112" fill="none" stroke="#932B74" stroke-width="6"/>
+  <!-- cauda -->
+  <path d="M168 150 C190 140 200 122 200 104 C194 94 184 90 176 94 C186 84 200 84 206 92 C210 80 222 76 230 82 C230 94 222 102 212 106 C212 132 200 156 174 166 Z" fill="#C3CEDC" stroke="#8494AB" stroke-width="3" stroke-linejoin="round"/>
+  <!-- cabeça -->
+  <path d="M120 34 C160 34 184 66 184 104 C184 144 160 168 120 168 C80 168 56 144 56 104 C56 66 80 34 120 34 Z" fill="#EDF2F8" stroke="#8494AB" stroke-width="3"/>
+  <path d="M96 41 C104 54 136 54 144 41 C136 36 128 34 120 34 C112 34 104 36 96 41 Z" fill="#C3CEDC"/>
+  <g fill="#C3CEDC"><ellipse cx="80" cy="66" rx="7" ry="5" transform="rotate(-35 80 66)"/><ellipse cx="160" cy="66" rx="7" ry="5" transform="rotate(35 160 66)"/><circle cx="106" cy="66" r="4"/><circle cx="133" cy="64" r="5"/></g>
+  <!-- focinho -->
+  <ellipse cx="104" cy="118" rx="21" ry="17" fill="#FFFFFF" stroke="#C3CEDC" stroke-width="2.5"/>
+  <ellipse cx="136" cy="118" rx="21" ry="17" fill="#FFFFFF" stroke="#C3CEDC" stroke-width="2.5"/>
+  <path d="M106 104 Q120 97 134 104 Q133 114 120 116 Q107 114 106 104 Z" fill="#33404F"/>
+  <path d="M120 116 V124 M108 126 Q115 133 120 125 Q125 133 132 126" fill="none" stroke="#33404F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M97 116 h.1 M94 124 h.1 M103 124 h.1 M143 116 h.1 M146 124 h.1 M137 124 h.1" stroke="#8494AB" stroke-width="4" stroke-linecap="round"/>
+  <path d="M84 113 C70 108 58 107 46 109 M84 122 C70 121 58 124 47 129 M156 113 C170 108 182 107 194 109 M156 122 C170 121 182 124 193 129" fill="none" stroke="#5F6F86" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="86" cy="87" r="13.5" fill="#2B1B12"/><circle cx="90.5" cy="81.5" r="5" fill="#FFFFFF"/><circle cx="81.5" cy="92" r="2.4" fill="#FFFFFF"/>
+  <circle cx="154" cy="87" r="13.5" fill="#2B1B12"/><circle cx="158.5" cy="81.5" r="5" fill="#FFFFFF"/><circle cx="149.5" cy="92" r="2.4" fill="#FFFFFF"/>
+  <ellipse cx="70" cy="107" rx="8" ry="5" fill="#F59AB5" opacity="0.75"/>
+  <ellipse cx="170" cy="107" rx="8" ry="5" fill="#F59AB5" opacity="0.75"/>
+  <!-- terminal -->
+  <rect x="36" y="138" width="168" height="80" rx="12" fill="#1C2733" stroke="#46586B" stroke-width="3"/>
+  <circle cx="52" cy="151" r="3.6" fill="#FF6B5E"/><circle cx="64" cy="151" r="3.6" fill="#FFC043"/><circle cx="76" cy="151" r="3.6" fill="#3DD68C"/>
+  <path d="M54 169 l10 10 M64 169 l-10 10" stroke="#FF6B5E" stroke-width="5" stroke-linecap="round"/>
+  <path d="M78 174 H128" stroke="#5B6B7C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M52 197 l6 6 l10 -12" fill="none" stroke="#3DD68C" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 197 H160" stroke="#3DD68C" stroke-width="6" stroke-linecap="round"/>
+  <!-- nadadeiras -->
+  <path d="M64 146 C70 130 92 126 108 134 C114 138 112 146 104 149 C92 154 76 154 64 146 Z M176 146 C170 130 148 126 132 134 C126 138 128 146 136 149 C148 154 164 154 176 146 Z" fill="#DCE4EE" stroke="#8494AB" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M94 140 l9 3 M90 145 l8 3 M146 140 l-9 3 M150 145 l-8 3" stroke="#8494AB" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

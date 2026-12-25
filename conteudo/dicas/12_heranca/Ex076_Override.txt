@@ -1,0 +1,5 @@
+Já existe uma função som() na classe mãe.
+~
+Falta uma palavra antes de fun, na classe Cachorro.
+~
+A linha certa é: override fun som() = "au au"

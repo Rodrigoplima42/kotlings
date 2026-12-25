@@ -1,0 +1,5 @@
+A área foi calculada quando a sala ainda tinha largura 3, e ficou assim.
+~
+Troque o valor inicial por um get(), como no exemplo do enunciado.
+~
+Fica assim, em duas linhas: val area: Int   e, embaixo, get() = largura * altura
