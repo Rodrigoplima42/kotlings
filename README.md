@@ -33,6 +33,8 @@ Também dá para usar o [mise](https://mise.jdx.dev):
 mise use -g java@temurin-25 kotlin@latest
 ```
 
+**Para ler ou imprimir:** a teoria deste curso também está em uma [apostila em PDF](https://github.com/Rodrigoplima42/buglings-curse/blob/main/pdf/apostila-kotlin.pdf), com desenhos. A numeração é a mesma dos exercícios.
+
 ## Como usar
 
 ```sh
